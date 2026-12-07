@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f4",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -75,7 +75,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className="grain bg-wall text-ink antialiased">{children}</body>
+      <body className="bg-paper text-ink antialiased">{children}</body>
     </html>
   );
 }

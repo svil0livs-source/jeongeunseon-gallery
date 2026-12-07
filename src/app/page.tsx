@@ -2,6 +2,8 @@ import ArtworkGallery from "@/components/ArtworkGallery";
 import { artworks } from "@/data/artworks";
 import { artist, artistNote, awards, exhibition, SITE_URL } from "@/data/exhibition";
 
+const heroWork = artworks[1] ?? artworks[0];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -26,262 +28,270 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <div id="top" className="relative min-h-screen">
+    <div id="top" className="min-h-screen bg-paper">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* ── 헤더 ─────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-wall/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 lg:h-20 lg:px-8">
-          <a href="#top" className="flex items-baseline gap-2.5">
-            <span className="font-serif text-[17px] tracking-[0.02em] text-ink">{artist.nameKo}</span>
-            <span className="hidden text-[9px] tracking-[0.26em] text-ink-faint uppercase sm:inline">
-              {artist.nameEn}
-            </span>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-[3px]">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-6 px-6 lg:h-[72px] lg:px-12">
+          <a
+            href="#top"
+            className="text-[10px] tracking-[0.3em] text-ink uppercase sm:text-[11px] sm:tracking-[0.34em]"
+          >
+            Jeong Eun Seon
           </a>
 
           <nav
             aria-label="전시 메뉴"
-            className="flex items-center gap-5 text-[12px] tracking-[0.06em] text-ink-soft sm:gap-9"
+            className="flex items-center gap-6 text-[11.5px] tracking-[0.12em] text-ink-soft sm:gap-9"
           >
-            <a href="#about" className="transition-colors hover:text-ink">
-              전시 소개
+            <a href="#exhibition" className="transition-colors hover:text-ink">
+              전시
             </a>
-            <a href="#gallery" className="transition-colors hover:text-ink">
+            <a href="#works" className="transition-colors hover:text-ink">
               작품
             </a>
-            <a href="#notes" className="transition-colors hover:text-ink">
-              작가 노트
+            <a href="#artist" className="transition-colors hover:text-ink">
+              작가
             </a>
           </nav>
-
-          <span className="hidden text-[9px] tracking-[0.26em] text-ink-faint uppercase md:inline">
-            Online Exhibition
-          </span>
         </div>
       </header>
 
       <main>
-        {/* ── 히어로 · 전시 소개 ─────────────────────────── */}
-        <section id="about" className="relative">
-          <div className="mx-auto max-w-[1180px] px-5 pt-14 pb-16 lg:px-8 lg:pt-24 lg:pb-24">
-            <div className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:grid-rows-[auto_auto] lg:items-start lg:gap-x-16 lg:gap-y-0">
-              <div className="lg:col-start-1 lg:row-start-1">
-                <p className="eyebrow">온라인 개인전 · 2026</p>
+        {/* ── 전시 · 히어로 ───────────────────────────────── */}
+        <section id="exhibition">
+          <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+            <div className="flex items-baseline justify-between gap-6 border-b border-line pt-6 pb-4">
+              <p className="eyebrow">
+                <span className="sm:hidden">Solo Exhibition</span>
+                <span className="hidden sm:inline">Solo Exhibition · Acrylic on Canvas</span>
+              </p>
+              <p className="eyebrow tabular-nums">2026</p>
+            </div>
 
-                <h1 className="mt-7">
-                  <span className="block font-serif text-[clamp(3.1rem,7.4vw,4.9rem)] leading-[0.98] font-normal tracking-[-0.02em] text-ink">
-                    {artist.nameKo}
-                  </span>
-                  <span className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <span className="font-serif text-[clamp(1.15rem,2.2vw,1.55rem)] tracking-[0.22em] text-ink-soft">
-                      개인전
-                    </span>
-                    <span className="h-px w-12 bg-line-strong" aria-hidden="true" />
-                    <span className="font-serif text-[clamp(0.95rem,1.5vw,1.05rem)] tracking-[0.04em] text-ink-faint">
-                      《{exhibition.title}》
-                    </span>
-                  </span>
+            <div className="grid grid-cols-12 gap-y-12 pt-8 pb-16 lg:gap-x-8 lg:pt-8 lg:pb-20">
+              <div className="col-span-12 flex flex-col lg:col-span-6">
+                <h1 className="font-serif text-[clamp(3.4rem,8.4vw,6.6rem)] leading-[0.94] tracking-[-0.03em] text-ink">
+                  {artist.nameKo}
                 </h1>
 
-                <p className="mt-6 text-[10.5px] tracking-[0.34em] text-ink-faint uppercase">
-                  {artist.nameEn} · ACRYLIC ON CANVAS
+                <p className="mt-6 font-serif text-[clamp(1.45rem,2.9vw,2.3rem)] leading-[1.2] tracking-[-0.03em] text-ink">
+                  {exhibition.title}
+                </p>
+                <p className="mt-3 text-[9.5px] tracking-[0.3em] text-ink-mute uppercase">
+                  {exhibition.titleEn}
                 </p>
 
-                <p className="mt-7 max-w-[47ch] text-[14px] leading-[1.95] text-ink-soft sm:text-[14.5px]">
+                <p className="mt-9 max-w-[44ch] text-[13px] leading-[2.05] text-ink-soft lg:mt-12 lg:text-[13.5px]">
                   {artist.intro}
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-3">
+                <div className="mt-12 lg:mt-auto lg:pt-14">
+                  <dl className="max-w-[440px] border-t border-line text-[11.5px]">
+                    {[
+                      ["출품", exhibition.works],
+                      ["매체", artist.medium],
+                      ["전시", `${exhibition.form} · ${exhibition.period}`],
+                    ].map(([label, value]) => (
+                      <div
+                        key={label}
+                        className="flex items-baseline gap-6 border-b border-line py-2.5"
+                      >
+                        <dt className="w-[3rem] shrink-0 text-[10px] tracking-[0.1em] text-ink-mute">
+                          {label}
+                        </dt>
+                        <dd className="text-ink-soft">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
                   <a
-                    href="#gallery"
-                    className="group inline-flex items-center gap-2.5 bg-ink px-6 py-3.5 text-[11.5px] tracking-[0.18em] text-wall transition-colors hover:bg-sienna"
+                    href="#works"
+                    className="group mt-6 inline-flex items-baseline gap-3 text-[10px] tracking-[0.22em] text-ink uppercase"
                   >
-                    작품 감상하기
-                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-                      →
+                    <span className="border-b border-line-strong pb-1 transition-colors group-hover:border-ink">
+                      작품 감상하기
                     </span>
-                  </a>
-                  <a
-                    href="#notes"
-                    className="inline-flex items-center gap-2.5 border border-line-strong px-6 py-3.5 text-[11.5px] tracking-[0.18em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                  >
-                    작가 노트
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-y-0.5"
+                    >
+                      ↓
+                    </span>
                   </a>
                 </div>
               </div>
 
-              {/* 대표작 — 《딸, 엄마》 */}
-              <figure className="relative mx-auto w-full max-w-[440px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[440px] lg:self-center">
-                <div className="absolute -inset-x-5 -top-7 bottom-14 -z-10 bg-wall-deep/80" aria-hidden="true" />
-                <div className="art-frame">
+              {/* 대표작 《딸, 엄마》 — 벽에 그대로 걸린 듯 */}
+              <figure className="col-span-12 lg:col-span-5 lg:col-start-8 lg:max-w-[400px] lg:justify-self-end">
+                <a
+                  href="#works"
+                  aria-label={`${heroWork.title} — 전시실에서 보기`}
+                  className="block"
+                >
                   <img
-                    src={artworks[1].image.src}
-                    alt={artworks[1].image.alt}
-                    width={artworks[1].image.width}
-                    height={artworks[1].image.height}
+                    src={heroWork.image.src}
+                    alt={heroWork.image.alt}
+                    width={heroWork.image.width}
+                    height={heroWork.image.height}
                     fetchPriority="high"
-                    className="block h-auto w-full"
+                    className="hang block h-auto w-full"
                   />
-                </div>
-                <figcaption className="mt-5 flex items-baseline justify-between gap-4 px-0.5">
-                  <span className="font-serif text-[13px] text-ink">《{artworks[1].title}》</span>
-                  <span className="text-[9.5px] tracking-[0.2em] text-ink-faint uppercase">{artist.medium}</span>
+                </a>
+
+                <figcaption className="mt-5 grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 border-t border-line pt-4">
+                  <span className="text-[10px] tracking-[0.2em] text-ink-mute tabular-nums">02</span>
+                  <span className="font-serif text-[15px] tracking-[-0.01em] text-ink">
+                    {heroWork.title}
+                  </span>
+                  <span className="text-[9px] tracking-[0.22em] text-ink-mute uppercase">
+                    {heroWork.medium}
+                  </span>
                 </figcaption>
               </figure>
-
-              {/* 수상 이력 — 확정 이력으로 바로 교체할 수 있는 두 자리 */}
-              <div className="lg:col-start-1 lg:row-start-2 lg:mt-12 lg:max-w-[520px]">
-                <div className="border-t border-line pt-7">
-                  <div className="flex items-baseline justify-between">
-                    <p className="eyebrow">수상 이력 · Awards</p>
-                    <span className="text-[10px] tracking-[0.2em] text-ink-faint tabular-nums">
-                      {String(awards.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <ul className="mt-5 space-y-4">
-                    {awards.map((award, i) => (
-                      <li key={i} className="grid grid-cols-[2.4rem_1fr] items-baseline gap-3">
-                        <span className="font-serif text-[12px] tracking-[0.06em] text-ink-faint tabular-nums">
-                          {award.pending ? String(i + 1).padStart(2, "0") : award.year}
-                        </span>
-                        <div className="border-b border-dashed border-line pb-3.5 last:border-b-0 last:pb-0">
-                          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-snug text-ink">
-                            <span className={award.pending ? "text-ink-soft" : undefined}>{award.title}</span>
-                            {award.pending && (
-                              <span className="rounded-full border border-line-strong px-2 py-0.5 text-[9px] tracking-[0.16em] text-ink-faint">
-                                예정
-                              </span>
-                            )}
-                          </p>
-                          <p className="mt-1.5 text-[11px] leading-relaxed text-ink-faint">{award.detail}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* 출품작 한 줄 */}
-            <div className="mt-16 flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-line pt-6 lg:mt-24">
-              <span className="eyebrow">출품작 · {String(artworks.length).padStart(2, "0")} Works</span>
-              <p className="text-[12.5px] tracking-[0.02em] text-ink-soft">
-                {artworks.map((work) => `《${work.title}》`).join("  ·  ")}
-              </p>
             </div>
           </div>
         </section>
 
-        {/* ── 전시실 ─────────────────────────────────────── */}
-        <section id="gallery" className="border-t border-line bg-wall-deep/60">
-          <div className="mx-auto max-w-[1180px] px-5 py-16 lg:px-8 lg:py-24">
-            <div className="flex flex-col gap-6 border-b border-line-strong/60 pb-10 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className="eyebrow">전시실 · The Gallery</p>
-                <h2 className="mt-4 font-serif text-[clamp(1.85rem,3.4vw,2.55rem)] leading-[1.25] text-ink">
-                  세 점의 아크릴화
-                </h2>
-              </div>
-              <p className="max-w-[400px] text-[12px] leading-[1.95] text-ink-soft">
-                작품을 누르면 원본 화질로 크게 감상할 수 있습니다. 좌우 화살표나 스와이프로 다음 작품으로 넘어가고,
-                <span className="whitespace-nowrap"> Esc</span> 키로 닫습니다.
-              </p>
-            </div>
+        {/* ── 작품 ─────────────────────────────────────────── */}
+        <section id="works" className="mx-auto max-w-[1440px] px-6 pt-20 pb-24 lg:px-12 lg:pt-28 lg:pb-32">
+          <div className="flex items-baseline justify-between gap-6 border-t border-ink pt-4">
+            <p className="eyebrow">02 — Works</p>
+            <p className="eyebrow tabular-nums">03 Pieces</p>
+          </div>
 
-            <div className="mt-12 lg:mt-16">
-              <ArtworkGallery works={artworks} />
-            </div>
-
-            <p className="mt-14 text-center text-[10.5px] tracking-[0.16em] text-ink-faint">
-              작품 이미지는 원본 화질로 게재되었습니다 · 무단 복제 및 배포를 금합니다
+          <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-7 lg:mt-16">
+            <h2 className="col-span-12 font-serif text-[clamp(2.1rem,4.2vw,3.35rem)] leading-[1.12] text-ink lg:col-span-7">
+              세 점의 아크릴화
+            </h2>
+            <p className="col-span-12 max-w-[40ch] text-[11.5px] leading-[2] text-ink-soft lg:col-span-4 lg:col-start-9 lg:justify-self-end">
+              작품을 누르면 원본 화질로 크게 감상할 수 있습니다. 좌우 방향키와 스와이프로 넘기고 ESC 키로
+              닫습니다.
             </p>
           </div>
+
+          <div className="mt-16 lg:mt-24">
+            <ArtworkGallery works={artworks} />
+          </div>
         </section>
 
-        {/* ── 작가 노트 & 전시 안내 ───────────────────────── */}
-        <section id="notes" className="border-t border-line">
-          <div className="mx-auto grid max-w-[1180px] gap-14 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24 lg:px-8 lg:py-24">
-            <div>
-              <p className="eyebrow">작가 노트 · Artist’s Note</p>
-              <h2 className="mt-4 font-serif text-[clamp(1.85rem,3.2vw,2.35rem)] leading-[1.35] text-ink">
-                그림 앞에 오래
-                <br className="sm:hidden" /> 서 있는 일
-              </h2>
-
-              <div className="mt-8 space-y-5 text-[13.5px] leading-[2] text-ink-soft">
-                {artistNote.paragraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-9 max-w-[520px] border border-dashed border-line-strong bg-wall-card/70 px-5 py-4">
-                <p className="text-[10px] tracking-[0.24em] text-ink-faint uppercase">작가 노트 · Update Soon</p>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-soft">{artistNote.pendingNote}</p>
-              </div>
-
-              <div className="mt-11 flex items-end justify-between gap-6 border-t border-line pt-7">
-                <div>
-                  <p className="font-serif text-[24px] leading-none text-ink">{artist.nameKo}</p>
-                  <p className="mt-2.5 text-[9.5px] tracking-[0.28em] text-ink-faint uppercase">
-                    {artist.nameEn} · {artist.discipline}
-                  </p>
-                </div>
-                <span className="hidden text-[10px] tracking-[0.18em] text-ink-faint tabular-nums sm:block">2026</span>
-              </div>
+        {/* ── 작가 ─────────────────────────────────────────── */}
+        <section id="artist" className="bg-paper-soft">
+          <div className="mx-auto max-w-[1440px] px-6 py-20 lg:px-12 lg:py-28">
+            <div className="flex items-baseline justify-between gap-6 border-t border-ink pt-4">
+              <p className="eyebrow">03 — Artist</p>
+              <p className="eyebrow">{artist.nameEn}</p>
             </div>
 
-            <div className="lg:pt-2">
-              <div className="border border-line bg-wall-card p-7 shadow-[0_30px_60px_-50px_rgba(28,26,23,0.5)] sm:p-9">
-                <p className="eyebrow">전시 안내 · Exhibition</p>
-                <h3 className="mt-4 font-serif text-[19px] leading-snug text-ink">《{exhibition.title}》</h3>
-                <p className="mt-1.5 text-[9.5px] tracking-[0.24em] text-ink-faint uppercase">{exhibition.titleEn}</p>
+            <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-14 lg:mt-16">
+              <div className="col-span-12 lg:col-span-6">
+                <h2 className="font-serif text-[clamp(2rem,3.6vw,2.9rem)] leading-[1.15] text-ink">
+                  {artist.nameKo}
+                </h2>
+                <p className="mt-3 text-[9px] tracking-[0.3em] text-ink-mute uppercase">
+                  {artist.discipline}
+                </p>
 
-                <dl className="mt-8 divide-y divide-line border-t border-line text-[12px]">
+                <div className="mt-10 max-w-[54ch] space-y-6 text-[13px] leading-[2.05] text-ink-soft lg:text-[13.5px]">
+                  {artistNote.paragraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+
+                {awards.length > 0 && (
+                  <div className="mt-14 max-w-[54ch]">
+                    <div className="flex items-baseline justify-between">
+                      <p className="eyebrow">Awards</p>
+                      <span className="text-[10px] tracking-[0.2em] text-ink-mute tabular-nums">
+                        {String(awards.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <ul className="mt-5 border-t border-line-strong">
+                      {awards.map((award, i) => (
+                        <li
+                          key={`${award.year}-${award.title}`}
+                          className="grid grid-cols-[2.25rem_4rem_1fr] items-baseline gap-4 border-b border-line py-4"
+                        >
+                          <span className="text-[10px] text-ink-mute tabular-nums">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-[11.5px] text-ink-soft tabular-nums">
+                            {award.year}
+                          </span>
+                          <div>
+                            <p className="text-[12.5px] leading-snug text-ink">{award.title}</p>
+                            {award.detail && (
+                              <p className="mt-1 text-[11px] leading-relaxed text-ink-mute">
+                                {award.detail}
+                              </p>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+                <p className="eyebrow">Exhibition</p>
+                <h3 className="mt-4 font-serif text-[20px] leading-snug text-ink">
+                  《{exhibition.title}》
+                </h3>
+                <p className="mt-1.5 text-[9px] tracking-[0.26em] text-ink-mute uppercase">
+                  {exhibition.titleEn}
+                </p>
+
+                <dl className="mt-8 border-t border-line-strong text-[12px]">
                   {[
                     ["전시명", `정은선 개인전 《${exhibition.title}》`],
                     ["형태", exhibition.form],
                     ["매체", artist.medium],
                     ["출품", exhibition.works],
                     ["기간", exhibition.period],
-                    ["문의", exhibition.contact],
                   ].map(([label, value]) => (
-                    <div key={label} className="flex gap-5 py-3.5">
-                      <dt className="w-[52px] shrink-0 tracking-[0.14em] text-ink-faint">{label}</dt>
+                    <div
+                      key={label}
+                      className="flex items-baseline gap-6 border-b border-line py-3.5"
+                    >
+                      <dt className="w-[3.25rem] shrink-0 text-[10px] tracking-[0.1em] text-ink-mute">
+                        {label}
+                      </dt>
                       <dd className="text-ink-soft">{value}</dd>
                     </div>
                   ))}
                 </dl>
 
                 <a
-                  href="#gallery"
-                  className="group mt-8 flex items-center justify-between border-t border-line pt-6 text-[11.5px] tracking-[0.16em] text-ink transition-colors hover:text-sienna"
+                  href="#works"
+                  className="group mt-8 inline-flex items-baseline gap-3 text-[10.5px] tracking-[0.2em] text-ink uppercase"
                 >
-                  전시실 다시 보기
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                  <span className="border-b border-line-strong pb-1 transition-colors group-hover:border-ink">
+                    전시실 다시 보기
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </a>
               </div>
-
-              <p className="mt-5 px-1 text-[11px] leading-relaxed text-ink-faint">
-                연도·크기·작품 해설과 수상 이력은 작가님 확인에 따라 순차 업데이트됩니다.
-                <br className="hidden sm:block" /> 작품 추가 시 같은 전시실에 이어서 걸립니다.
-              </p>
             </div>
           </div>
         </section>
       </main>
 
       {/* ── 푸터 ─────────────────────────────────────────── */}
-      <footer className="border-t border-line bg-wall">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-9 text-[10px] tracking-[0.16em] text-ink-faint uppercase lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <p>© 2026 {artist.nameEn}. All rights reserved.</p>
-          <p className="tracking-[0.08em] normal-case">정은선 · 아크릴화 온라인 개인전《{exhibition.title}》</p>
-          <p>Artwork images may not be reproduced.</p>
+      <footer className="border-t border-line bg-paper">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-6 py-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+          <p className="eyebrow">© 2026 {artist.nameEn}</p>
+          <p className="eyebrow">《{exhibition.title}》</p>
+          <p className="eyebrow">Artwork images may not be reproduced</p>
         </div>
       </footer>
     </div>

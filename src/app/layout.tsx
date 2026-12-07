@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource/cormorant-garamond/300.css";
+import "@fontsource/cormorant-garamond/300-italic.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/noto-serif-kr/300.css";
 import "@fontsource/noto-serif-kr/400.css";
 import "@fontsource/noto-serif-kr/500.css";
@@ -12,7 +16,7 @@ import { artist, SITE_URL } from "@/data/exhibition";
 
 const siteTitle = "정은선 작가 온라인 갤러리 · 개인전 《오래 바라본 것들》";
 const description =
-  "정은선 작가의 아크릴화 온라인 개인전 《오래 바라본 것들》. 사과, 딸 엄마, 어느새 여기까지 — 세 점의 아크릴 원화를 원본 화질로 감상하는 온라인 갤러리입니다.";
+  "정은선 작가의 아크릴화 온라인 개인전 《오래 바라본 것들》. 사과, 딸 엄마, 어느새 여기까지 — 세 점의 아크릴 원화와 작가가 직접 쓴 작품 설명을 원본 화질로 감상하는 온라인 갤러리입니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0c0c0b",
   colorScheme: "light",
 };
 

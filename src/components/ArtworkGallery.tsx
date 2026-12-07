@@ -88,57 +88,81 @@ export default function ArtworkGallery({ works }: Props) {
 
   return (
     <>
-      {/* ── 전시실 — 비대칭 에디토리얼 배치 ───────────────── */}
-      <div className="grid grid-cols-12 gap-x-8 gap-y-20 lg:gap-y-32">
+      {/* ── 전시실 — 한 점씩 마주 보는 에디토리얼 배치 ─────────── */}
+      <div className="space-y-24 lg:space-y-32">
         {works.map((work, i) => (
-          <figure key={work.slug} className={`col-span-12 ${layoutFor(i)}`}>
-            <button
-              type="button"
-              onClick={(event) => open(i, event.currentTarget)}
-              aria-label={`${work.title} 크게 감상하기`}
-              className="group block w-full cursor-zoom-in text-left"
-            >
-              <img
-                src={work.image.src}
-                alt={work.image.alt}
-                width={work.image.width}
-                height={work.image.height}
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-                className="hang block h-auto w-full"
-              />
-            </button>
+          <figure key={work.slug} className="grid grid-cols-12">
+            <div className={`col-span-12 ${layoutFor(i)}`}>
+              <button
+                type="button"
+                onClick={(event) => open(i, event.currentTarget)}
+                aria-label={`${work.title} — 작가의 글과 함께 크게 감상하기`}
+                className="group block w-full cursor-zoom-in"
+              >
+                <img
+                  src={work.image.src}
+                  alt={work.image.alt}
+                  width={work.image.width}
+                  height={work.image.height}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="hang block h-auto w-full transition-opacity duration-500 group-hover:opacity-95"
+                />
+              </button>
 
-            <figcaption className="mt-5 grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 border-t border-line pt-4">
-              <span className="text-[10px] tracking-[0.2em] text-ink-mute tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-serif text-[15px] leading-snug tracking-[-0.01em] text-ink">
-                {work.title}
-              </h3>
-              <span className="text-[9px] tracking-[0.22em] text-ink-mute uppercase">
-                {work.medium}
-              </span>
-            </figcaption>
+              <figcaption className="mt-6 lg:mt-7">
+                <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+                  <span className="text-[9px] tracking-[0.26em] text-ink-mute tabular-nums">
+                    {String(i + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
+                  </span>
+                  <span className="text-[8.5px] tracking-[0.24em] text-ink-mute uppercase">
+                    {work.medium}
+                  </span>
+                </div>
+
+                <h3 className="mt-5 font-serif text-[clamp(1.65rem,2.4vw,2.15rem)] leading-[1.25] tracking-[-0.025em] text-ink">
+                  {work.title}
+                </h3>
+
+                <p className="mt-4 max-w-[34ch] font-serif text-[14px] leading-[1.95] text-ink-soft lg:text-[14.5px]">
+                  {work.excerpt}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={(event) => open(i, event.currentTarget)}
+                  className="group mt-6 inline-flex items-center gap-3 border-b border-line-strong pb-1.5 text-[9px] tracking-[0.24em] text-ink uppercase transition-colors hover:border-ink"
+                >
+                  <span>작가의 글 읽기</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </button>
+              </figcaption>
+            </div>
           </figure>
         ))}
       </div>
 
-      {/* ── 라이트박스 — 순백 벽의 뷰어 ──────────────────── */}
+      {/* ── 뷰어 — 순백 화면 + 작가의 글 ───────────────────── */}
       {current && (
         <div
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="viewer-title"
-          className="viewer fixed inset-0 z-50 flex flex-col bg-paper text-ink"
+          className="viewer fixed inset-0 z-[60] flex flex-col bg-paper text-ink"
         >
-          {/* 상단 바 */}
           <div className="relative flex h-14 shrink-0 items-center justify-between border-b border-line px-5 sm:h-16 lg:px-10">
-            <span className="text-[9.5px] tracking-[0.3em] text-ink-mute uppercase">Jeong Eun Seon</span>
+            <span className="text-[9px] tracking-[0.3em] text-ink-mute uppercase sm:text-[9.5px]">
+              Jeong Eun Seon
+            </span>
 
             <div className="flex items-center gap-6 sm:gap-8">
-              <span className="text-[10.5px] tracking-[0.22em] text-ink-soft tabular-nums">
+              <span className="text-[10px] tracking-[0.22em] text-ink-soft tabular-nums">
                 {String(index! + 1).padStart(2, "0")}
                 <span className="mx-1.5 text-ink-mute">/</span>
                 {String(works.length).padStart(2, "0")}
@@ -157,10 +181,9 @@ export default function ArtworkGallery({ works }: Props) {
             </div>
           </div>
 
-          {/* 작품 + 벽 라벨 */}
           <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row">
             <div
-              className="relative min-h-0 flex-1"
+              className="relative h-[52svh] min-h-[260px] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1"
               onTouchStart={(event) => {
                 touchStartX.current = event.changedTouches[0]?.clientX ?? null;
               }}
@@ -173,7 +196,7 @@ export default function ArtworkGallery({ works }: Props) {
                 if (Math.abs(delta) > 48) step(delta < 0 ? 1 : -1);
               }}
             >
-              <div className="absolute inset-0 flex items-center justify-center px-12 py-6 sm:px-20 lg:px-14 lg:py-10">
+              <div className="absolute inset-0 flex items-center justify-center px-9 py-4 sm:px-20 lg:px-16 lg:py-12">
                 <img
                   key={current.slug}
                   src={current.image.src}
@@ -206,13 +229,17 @@ export default function ArtworkGallery({ works }: Props) {
               </button>
             </div>
 
-            {/* 벽 라벨 */}
-            <aside className="shrink-0 border-t border-line lg:flex lg:w-[336px] lg:flex-col lg:border-t-0 lg:border-l lg:px-9 lg:py-12">
-              <div className="max-h-[32vh] overflow-y-auto px-5 py-5 sm:px-8 lg:max-h-none lg:overflow-visible lg:p-0">
+            {/* 작가의 글 */}
+            <aside className="min-h-0 flex-1 overflow-y-auto border-t border-line lg:w-[408px] lg:flex-none lg:border-t-0 lg:border-l">
+              <div className="px-6 py-8 sm:px-10 lg:px-10 lg:py-12">
+                <p className="text-[9px] tracking-[0.26em] text-ink-mute tabular-nums uppercase">
+                  {String(index! + 1).padStart(2, "0")} — Work
+                </p>
+
                 <h2
                   id="viewer-title"
                   aria-live="polite"
-                  className="font-serif text-[17px] leading-snug tracking-[-0.01em] text-ink lg:text-[23px] lg:leading-[1.3]"
+                  className="mt-3 font-serif text-[22px] leading-snug tracking-[-0.025em] text-ink lg:text-[25px]"
                 >
                   {current.title}
                 </h2>
@@ -221,7 +248,7 @@ export default function ArtworkGallery({ works }: Props) {
                 </p>
 
                 {(current.year || current.dimensions) && (
-                  <dl className="mt-6 border-t border-line text-[11px] lg:mt-7">
+                  <dl className="mt-6 border-t border-line text-[11px]">
                     {current.year && (
                       <div className="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
                         <dt className="text-[9.5px] tracking-[0.1em] text-ink-mute">제작연도</dt>
@@ -237,12 +264,19 @@ export default function ArtworkGallery({ works }: Props) {
                   </dl>
                 )}
 
-                <p className="mt-5 max-w-[48ch] text-[11.5px] leading-[1.95] text-ink-soft lg:mt-8 lg:text-[12px] lg:leading-[2.05]">
-                  {current.note}
-                </p>
+                <div className="mt-7 border-t border-ink pt-5">
+                  <p className="text-[9px] tracking-[0.26em] text-ink-mute uppercase">
+                    작가의 글
+                  </p>
+                  <div className="mt-4 space-y-4 text-[13px] leading-[2.05] text-ink-soft lg:text-[12.5px]">
+                    {current.note.map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              <p className="mt-auto hidden pt-10 text-[9px] tracking-[0.24em] text-ink-mute uppercase lg:block">
+              <p className="hidden px-10 pb-8 text-[9px] tracking-[0.24em] text-ink-mute uppercase lg:block">
                 ← → · Esc
               </p>
             </aside>

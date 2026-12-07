@@ -1,12 +1,27 @@
-# 정은선 개인전 — 아크릴화 온라인 갤러리
+# 정은선 — 작가 공식 홈페이지 (모노그래프)
 
-정은선 작가님의 아크릴화 세 점을 위한 온라인 개인전 페이지입니다.
+정은선 작가님의 아크릴화 세 점을 위한 온라인 개인전 《오래 바라본 것들》.
 Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데이터만으로 동작합니다.
+디자인은 `artista.kr` 같은 **작가 공식 홈페이지(모노그래프)** 형식입니다.
 
-디자인은 **화이트 큐브** — 순백 벽면(`#FFFFFF`), 깊은 먹색 타이포(`#111111`), 1px 헤어라인(`#E5E5E5`).
-액자·그라데이션·그림자 같은 장식은 걷어 내고 여백과 활자 크기만으로 갤러리를 만듭니다.
+## 화면 구성
 
-## 지금 걸린 작품
+| 순서 | 섹션 | 내용 |
+| --- | --- | --- |
+| — | 히어로 | 대표작 《딸, 엄마》 풀스크린(100svh) + `Memories in` *`Acrylic`* + "세월을 건너, 오래 바라본 것들" + `VIEW WORKS ───` |
+| 01 | 스테이트먼트 밴드 | 작가 한 줄 스테이트먼트 · REPUBLIC OF KOREA |
+| 02 | SELECTED WORKS `#works` | 세 점의 원화. 작품 아래에 작품 설명 첫 문장 발췌, 클릭하면 순백 라이트박스에서 설명 전문 |
+| 03 | SURFACE & DETAIL `#detail` | 원본에서 골라 낸 여섯 컷 클로즈업(3×2) |
+| 04 | ABOUT THE ARTIST `#about` | 작가 노트 |
+| 05 | SELECTED CAREER `#exhibitions` | 전시·수상 목록 |
+| — | 큰따옴표 배너 | 《딸, 엄마》 작품 노트에서 인용 |
+| 06 | CONTACT `#contact` | 문의 안내 + 전시 정보 |
+| — | 푸터 | `BACK TO TOP ↑` |
+
+색: 딥 다크 `#111111`/`#0C0C0B` · 본 화이트 `#FFFFFF` · 오프화이트 `#F4F2EC` · 헤어라인 `#E4E0D7`.
+활자: 영문 디스플레이 **Cormorant Garamond**(이탤릭 포함), 한글 **Noto Serif KR / Noto Sans KR**.
+
+## 작품과 이미지
 
 | 순서 | 제목 | 파일 |
 | --- | --- | --- |
@@ -14,18 +29,27 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 | 02 | 《딸, 엄마》 | `public/artworks/mother-and-daughter.jpg` |
 | 03 | 《어느새 여기까지》 | `public/artworks/lakeside-autumn.jpg` |
 
-이미지는 재압축하지 않고 원본 JPEG 그대로 게재합니다(붓터치·질감 보존).
+원화는 재압축하지 않고 원본 JPEG 그대로 게재합니다(붓터치·질감 보존).
+
+**SURFACE & DETAIL 여섯 컷**은 위 원본에서 실제로 잘라 낸 파일입니다 — `public/artworks/details/`
+(`apples-highlight`, `daughter-hat`, `lantern-leaves`, `apples-green`, `canal-water`, `lantern-water`).
+모두 3:2 비율이고, 크롭 좌표는 `src/data/details.ts`와 `scripts/make-details.py`에 함께 적어 두었습니다
+(`python3 scripts/make-details.py`로 언제든 다시 만들 수 있습니다 — PIL 필요).
 
 ## 고칠 곳
 
-- **작품·해설·연도·크기** — `src/data/artworks.ts` 한 파일만 수정하면 전시실 배치, 라이트박스, SEO가 함께 바뀝니다.
-  `year`·`dimensions`가 `null`이면 화면에서 그 줄이 **조용히 생략**됩니다(`Acrylic on Canvas`만 남습니다).
-  새 작품은 배열에 객체를 하나 더 넣고 이미지를 `public/artworks/`에 추가하면 됩니다.
-  전시실 배치는 같은 파일의 `workLayout`(1~3번)이 정하고, 4번째부터는 자동 리듬을 따릅니다.
-- **전시명·작가 소개·전시 안내** — `src/data/exhibition.ts`.
-- **수상 이력** — `src/data/exhibition.ts`의 `awards` 배열에 `{ year, title, detail }`을 넣으면
-  작가 섹션에 인덱스 표로 나타납니다. **비어 있으면 아무 것도 그리지 않으므로** 미완성 표시가 화면에 남지 않습니다.
-- **배포 도메인** — `src/data/exhibition.ts`의 `SITE_URL`(현재 `https://jeongeunseon-gallery.vercel.app` 가정).
+- **작품·작가 글·발췌** — `src/data/artworks.ts`
+  - `note`는 **문단 배열**입니다. 작가님이 쓴 글을 문단 단위로 넣으면 라이트박스에 문단 구분 그대로 표시됩니다.
+  - `excerpt`는 전시실 카드에 보이는 첫 문장입니다.
+  - `year`·`dimensions`가 `null`이면 화면에서 그 줄이 조용히 생략됩니다(`Acrylic on Canvas`만 남습니다).
+  - 새 작품은 배열에 객체를 하나 더 넣고 이미지를 `public/artworks/`에 추가하면 됩니다.
+  - 배치는 같은 파일의 `workLayout`(1~3번, 왼쪽/오른쪽 교대)이 정하고, 4번째부터는 기본 리듬을 따릅니다.
+- **디테일 크롭** — `src/data/details.ts` (파일 경로·원본 픽셀 크기·작품명·한 줄 설명)
+- **전시명·히어로 카피·스테이트먼트·인용문·문의** — `src/data/exhibition.ts`
+  - `contact.email`에 주소를 넣으면 CONTACT 섹션에 mailto 링크가 나타납니다. 비어 있으면 안내 문구만 남습니다.
+  - `awards` 배열에 `{ year, title, detail }`을 넣으면 SELECTED CAREER 표에 현재 전시 아래로 이어집니다.
+    비어 있어도 표에는 현재 전시 한 줄만 남고, 미완성 표시는 화면에 남지 않습니다.
+- **배포 도메인** — `src/data/exhibition.ts`의 `SITE_URL`.
 
 ## 스크립트
 
@@ -39,7 +63,7 @@ npm run build && npm start
 
 ## 구성
 
-- `src/app/page.tsx` — 헤더(좌 `JEONG EUN SEON`, 우 `전시·작품·작가`), 히어로(전시 구분·대표작·벽 라벨), 전시실, 작가·전시 안내, 푸터
-- `src/components/ArtworkGallery.tsx` — 비대칭 에디토리얼 그리드 + 순백 라이트박스(키보드 ←/→/Esc, 스와이프, 포커스 트랩)
-- `src/app/layout.tsx` — 메타데이터·OG 태그, Noto Serif KR / Noto Sans KR 웹폰트
-- 색: 벽면 `#FFFFFF` / 보조 면 `#F9F9F8` / 먹색 `#111111` / 보조 `#666666` / 헤어라인 `#E5E5E5`
+- `src/app/page.tsx` — 히어로·스테이트먼트·전시실·디테일·작가·전시/수상·인용 배너·문의·푸터
+- `src/components/SiteHeader.tsx` — 다크 고정 헤더(스크롤 시 반투명 → 솔리드), 모바일 전체화면 메뉴
+- `src/components/ArtworkGallery.tsx` — 작품 카드 + 순백 라이트박스(작가의 글 전문, 키보드 ←/→/Esc, 스와이프, 포커스 트랩)
+- `src/app/layout.tsx` — 메타데이터·OG 태그, 폰트

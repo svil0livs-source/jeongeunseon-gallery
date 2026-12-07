@@ -12,7 +12,7 @@ export const artist = {
   medium: "Acrylic on Canvas",
   /** 히어로 소개 문구 — 실제 원고가 오면 이 문장만 교체하면 됩니다. */
   intro:
-    "사과 한 알의 무게, 강을 건너는 오후의 바람, 호숫가에 매달린 가을빛. 정은선 작가는 아크릴 물감의 두터운 안료와 겹겹의 붓질로 오래 바라본 장면들을 캔버스 위에 천천히 쌓아 올립니다. 이 전시실은 그렇게 완성된 세 점의 아크릴화를 위한 작은 온라인 갤러리입니다.",
+    "사과 한 알의 무게, 강을 건너는 오후의 바람, 강변에 매달린 가을빛. 정은선 작가는 아크릴 물감의 두터운 안료와 겹겹의 붓질로 오래 바라본 장면들을 캔버스 위에 천천히 쌓아 올립니다.",
 } as const;
 
 export const exhibition = {
@@ -21,7 +21,41 @@ export const exhibition = {
   form: "온라인 개인전",
   venue: "JEONG EUN SEON — ONLINE GALLERY",
   period: "상설 (온라인)",
+  year: "2026",
   works: "아크릴화 3점",
+} as const;
+
+/** 히어로 — 작가 공식 홈페이지의 첫 화면 */
+export const hero = {
+  /** 대표작. 화면을 가득 채우는 배경이 됩니다. */
+  slug: "mother-and-daughter",
+  line1: "Memories in",
+  line2: "Acrylic",
+  subtitle: "세월을 건너, 오래 바라본 것들",
+  eyebrow: "Solo Exhibition · 2026",
+} as const;
+
+/** 01 — 작가 한 줄 스테이트먼트 */
+export const statement = {
+  index: "01",
+  label: "Artist Statement",
+  text: "엄마와 나, 딸로 이어지는 세월과 어린 날의 기억을 아크릴의 깊은 색감으로 기록합니다.",
+  place: "Republic of Korea",
+  mediumLine: "Acrylic on Canvas",
+} as const;
+
+/** 큰따옴표 배너 — 작가님이 《딸, 엄마》에 남긴 글에서 */
+export const quote = {
+  text: "흘러가는 물처럼 세월은 멈추지 않고, 엄마와 나, 그리고 딸은 서로를 닮은 모습으로 그 시간 속을 이어갑니다.",
+  source: "《딸, 엄마》 작품 노트 중에서",
+} as const;
+
+/** 전시·작품 문의 */
+export const contact = {
+  title: "전시와 작품에 관한 문의",
+  body: "갤러리·미술관·컬렉터의 작품 문의와 전시 협업 제안을 환영합니다. 원화 감상은 예약을 통해 안내드립니다.",
+  /** 문의 메일 주소가 정해지면 여기에 넣으세요. 비어 있으면 주소 없이 문의 안내만 표시됩니다. */
+  email: null as string | null,
 } as const;
 
 export type Award = {
@@ -35,12 +69,32 @@ export type Award = {
 
 /**
  * 수상 이력 — 확정된 값만 넣습니다.
- * 비어 있으면 화면에 아무 것도 그리지 않으므로, 미완성 표시가 남지 않습니다.
+ * 비어 있으면 표에는 현재 전시 한 줄만 남고, 이후 값이 들어오면 같은 표에 이어집니다.
  *
  * 예)
  * { year: "2024", title: "대한민국 미술대전", detail: "입선 · 《사과》" },
  */
 export const awards: Award[] = [];
+
+export type CareerRow = {
+  year: string;
+  title: string;
+  detail: string;
+};
+
+/** 전시·수상 목록 — 지금 열려 있는 전시 + 등록된 수상 이력 */
+export const career: CareerRow[] = [
+  {
+    year: exhibition.year,
+    title: `개인전 《${exhibition.title}》`,
+    detail: `${exhibition.form} · ${exhibition.works}`,
+  },
+  ...awards.map((award) => ({
+    year: award.year,
+    title: award.title,
+    detail: award.detail,
+  })),
+];
 
 /** 작가 노트 — 작가님 원고가 오면 그대로 교체 */
 export const artistNote = {

@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   정은선 개인전 — 화이트 큐브
-   순백 벽면(#FFFFFF) · 먹색 타이포(#111111) · 1px 헤어라인(#E5E5E5).
-   장식은 걷어 내고, 여백과 활자 크기의 대비만으로 갤러리를 만든다.
+   정은선 — 작가 공식 홈페이지(모노그래프)
+   딥 다크(#111) · 본 화이트(#FFF) · 본 화이트 계열 오프화이트(#F4F2EC).
+   장식 대신 여백·활자 대비·전면 이미지로 만드는 아카이브.
    ───────────────────────────────────────────────────────────── */
 @theme inline {
   --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", "Nanum Myeongjo", serif;
 
   --color-paper: #ffffff;
-  --color-paper-soft: #f9f9f8;
+  --color-bone: #f4f2ec;
+  --color-bone-deep: #ece9e1;
 
   --color-ink: #111111;
-  --color-ink-soft: #666666;
-  --color-ink-mute: #8f8f8f;
+  --color-ink-soft: #4b4a45;
+  --color-ink-mute: #8c8880;
 
-  --color-line: #e5e5e5;
-  --color-line-strong: #cfcfcf;
+  --color-line: #e4e0d7;
+  --color-line-strong: #cfcac0;
+
+  --color-onyx: #0c0c0b;
+  --color-onyx-soft: #161614;
 }
 
 @layer base {
@@ -45,12 +50,18 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-ink);
-    outline-offset: 3px;
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
   }
 
   section[id] {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 64px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 76px;
+    }
   }
 
   h1,
@@ -77,9 +88,17 @@
     color: var(--color-ink-mute);
   }
 
-  /* 순백 벽에 걸린 작품 — 액자 없이, 아주 옅은 접지 그림자만 */
+  /* 영문 디스플레이 세리프 — Cormorant */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+  }
+
+  /* 흰 벽에 걸린 작품 — 액자 없이 아주 옅은 접지 그림자만 */
   .hang {
-    box-shadow: 0 40px 70px -62px rgba(17, 17, 17, 0.55);
+    box-shadow: 0 34px 64px -58px rgba(12, 12, 11, 0.6);
   }
 
   .no-scroll {
@@ -87,7 +106,7 @@
   }
 }
 
-/* 뷰어가 열릴 때의 아주 짧은 페이드 */
+/* 뷰어가 열릴 때의 짧은 페이드 */
 @keyframes viewer-in {
   from {
     opacity: 0;
@@ -108,12 +127,27 @@
   }
 }
 
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .viewer {
-  animation: viewer-in 200ms ease-out both;
+  animation: viewer-in 220ms ease-out both;
 }
 
 .plate {
-  animation: plate-in 320ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: plate-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-copy {
+  animation: hero-in 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

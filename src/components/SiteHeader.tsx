@@ -51,17 +51,20 @@ export default function SiteHeader() {
           <span className="text-[10.5px] tracking-[0.3em] sm:text-[11.5px] sm:tracking-[0.36em]">
             JEONG EUN SEON
           </span>
-          <span className="hidden text-[8.5px] tracking-[0.32em] text-white/45 sm:inline">
+          <span className="hidden text-[8.5px] tracking-[0.32em] text-white/55 sm:inline">
             ARTIST
           </span>
         </a>
 
-        <nav aria-label="주요 메뉴" className="hidden items-center gap-7 md:flex lg:gap-10">
+        <nav
+          aria-label="주요 메뉴"
+          className="hidden items-center gap-7 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] md:flex lg:gap-10"
+        >
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-[9.5px] tracking-[0.22em] text-white/65 uppercase transition-colors hover:text-white lg:text-[10px]"
+              className="text-[9.5px] tracking-[0.22em] text-white/85 uppercase transition-colors hover:text-white lg:text-[10px]"
             >
               {item.label}
             </a>

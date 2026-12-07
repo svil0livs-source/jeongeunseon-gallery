@@ -79,7 +79,7 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0">
             <div className="mx-auto flex max-w-[1680px] flex-col gap-9 px-6 pb-11 sm:px-8 md:flex-row md:items-end md:justify-between md:gap-12 lg:px-12 lg:pb-16">
               <div className="hero-copy">
-                <p className="text-[8.5px] tracking-[0.34em] text-white/55 uppercase sm:text-[9px]">
+                <p className="text-[8.5px] tracking-[0.34em] text-white/60 uppercase sm:text-[9px]">
                   {hero.eyebrow}
                 </p>
                 <h1 className="display mt-4 text-[clamp(3.2rem,9vw,8.4rem)] text-white sm:mt-5">
@@ -90,7 +90,7 @@ export default function Home() {
                 <p className="mt-6 font-serif text-[15px] tracking-[0.02em] text-white/85 sm:text-[16.5px] lg:mt-7">
                   {hero.subtitle}
                 </p>
-                <p className="mt-3 text-[8.5px] tracking-[0.26em] text-white/40 uppercase">
+                <p className="mt-3 text-[8.5px] tracking-[0.26em] text-white/50 uppercase">
                   Cover — 《{heroWork.title}》 {heroWork.medium}
                 </p>
               </div>

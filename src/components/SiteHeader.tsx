@@ -7,6 +7,7 @@ const nav = [
   { href: "#about", label: "About" },
   { href: "#detail", label: "Detail" },
   { href: "#exhibitions", label: "Exhibitions" },
+  { href: "#guestbook", label: "Guestbook" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -58,7 +59,7 @@ export default function SiteHeader() {
 
         <nav
           aria-label="주요 메뉴"
-          className="hidden items-center gap-7 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] md:flex lg:gap-10"
+          className="hidden items-center gap-5 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] md:flex lg:gap-10"
         >
           {nav.map((item) => (
             <a

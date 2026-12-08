@@ -15,7 +15,8 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 | 04 | ABOUT THE ARTIST `#about` | 작가 노트 |
 | 05 | SELECTED CAREER `#exhibitions` | 전시·수상 목록 |
 | — | 큰따옴표 배너 | 《딸, 엄마》 작품 노트에서 인용 |
-| 06 | CONTACT `#contact` | 문의 안내 + 전시 정보 |
+| 06 | GUESTBOOK `#guestbook` | 방명록 — 이름·한마디·인상 깊었던 작품, 관리자 삭제 |
+| 07 | CONTACT `#contact` | 문의 안내 + 전시 정보 |
 | — | 푸터 | `BACK TO TOP ↑` |
 
 색: 딥 다크 `#111111`/`#0C0C0B` · 본 화이트 `#FFFFFF` · 오프화이트 `#F4F2EC` · 헤어라인 `#E4E0D7`.
@@ -37,6 +38,28 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 `leap-spray`, `leap-dolphin`).
 모두 3:2 비율이고, 크롭 좌표는 `src/data/details.ts`와 `scripts/make-details.py`에 함께 적어 두었습니다
 (`python3 scripts/make-details.py`로 언제든 다시 만들 수 있습니다 — PIL 필요).
+
+## 방명록 (GUESTBOOK)
+
+관람객이 로그인 없이 이름과 한마디를 남기는 섹션입니다. 저장은 서버리스 Redis(Upstash REST)를
+의존성 없이 `fetch`로 호출합니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `src/components/GuestbookSection.tsx` | `#guestbook` 섹션 — 작성 폼·목록·관리자 삭제 모드 |
+| `src/app/api/guestbook/route.ts` | `GET` 목록(최대 100) · `POST` 작성(검증·honeypot) · `DELETE` 관리자 삭제 |
+| `src/lib/guestbook.ts` | Upstash REST 저장소 연동·입력 정리 |
+
+### 환경변수 (Vercel)
+
+- **저장소** — `KV_REST_API_URL`+`KV_REST_API_TOKEN` 또는 `UPSTASH_REDIS_REST_URL`+`UPSTASH_REDIS_REST_TOKEN`
+  중 **한 쌍**만 있으면 됩니다. Vercel Dashboard → **Storage** → Upstash Redis를 만들고 프로젝트에
+  **Connect** 하면 자동으로 들어옵니다.
+- **관리자 삭제** — `GUESTBOOK_ADMIN_KEY` 에 원하는 비밀번호를 넣으면 방명록 하단 `관리` 버튼으로
+  글별 **삭제**가 나타납니다. 비워 두면 삭제만 꺼지고 작성·조회는 그대로 동작합니다.
+
+저장소가 아직 연결되지 않으면 API는 `configured: false` 로 응답하고 화면은 안내 문구만 보여 줍니다
+(500 오류 없음). 연결 후에는 재배포하면 바로 글을 남길 수 있습니다.
 
 ## 고칠 곳
 
@@ -65,7 +88,10 @@ npm run build && npm start
 
 ## 구성
 
-- `src/app/page.tsx` — 히어로·스테이트먼트·전시실·디테일·작가·전시/수상·인용 배너·문의·푸터
+- `src/app/page.tsx` — 히어로·스테이트먼트·전시실·디테일·작가·전시/수상·인용 배너·방명록·문의·푸터
 - `src/components/SiteHeader.tsx` — 다크 고정 헤더(스크롤 시 반투명 → 솔리드), 모바일 전체화면 메뉴
 - `src/components/ArtworkGallery.tsx` — 작품 카드 + 순백 라이트박스(작가의 글 전문, 키보드 ←/→/Esc, 스와이프, 포커스 트랩)
+- `src/components/GuestbookSection.tsx` — 방명록 폼·목록·관리자 삭제 모드
+- `src/app/api/guestbook/route.ts` — 방명록 GET/POST/DELETE API
+- `src/lib/guestbook.ts` — Upstash Redis REST 연동
 - `src/app/layout.tsx` — 메타데이터·OG 태그, 폰트

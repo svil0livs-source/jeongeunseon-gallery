@@ -1,3 +1,4 @@
+import GuestbookSection from "@/components/GuestbookSection";
 import SiteHeader from "@/components/SiteHeader";
 import WorksTabs from "@/components/WorksTabs";
 import { artworks } from "@/data/artworks";
@@ -342,6 +343,9 @@ export default function Home() {
             </figure>
           </div>
         </section>
+
+        {/* ── GUESTBOOK ─────────────────────────────────────── */}
+        <GuestbookSection />
 
         {/* ── CONTACT ───────────────────────────────────────── */}
         <section id="contact" className="border-t border-white/10 bg-onyx">

@@ -54,8 +54,8 @@ export const quote = {
 export const contact = {
   title: "전시와 작품에 관한 문의",
   body: "갤러리·미술관·컬렉터의 작품 문의와 전시 협업 제안을 환영합니다. 원화 감상은 예약을 통해 안내드립니다.",
-  /** 문의 메일 주소가 정해지면 여기에 넣으세요. 비어 있으면 주소 없이 문의 안내만 표시됩니다. */
-  email: null as string | null,
+  /** 문의 메일 주소 */
+  email: "ohozon@naver.com" as string | null,
 } as const;
 
 export type Award = {
@@ -74,7 +74,14 @@ export type Award = {
  * 예)
  * { year: "2024", title: "대한민국 미술대전", detail: "입선 · 《사과》" },
  */
-export const awards: Award[] = [];
+export const awards: Award[] = [
+  { year: "2026", title: "제15회 대한민국 실버미술대전", detail: "특선" },
+  {
+    year: "2026",
+    title: "제38회 하남이성산성미술대전",
+    detail: "입선 · 《어느새 여기까지》",
+  },
+];
 
 export type CareerRow = {
   year: string;

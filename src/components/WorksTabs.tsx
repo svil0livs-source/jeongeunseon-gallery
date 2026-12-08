@@ -185,6 +185,7 @@ export default function WorksTabs() {
                       startAt={artworks.length + 1}
                       collectionLabel="Acrylic Works"
                       fit="contain"
+                      aspectClass="aspect-square"
                     />
                   </div>
                 </div>

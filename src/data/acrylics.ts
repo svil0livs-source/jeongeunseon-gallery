@@ -130,14 +130,14 @@ export const acrylics: PaperWork[] = [
   },
   {
     slug: "portrait-brick-church",
-    title: "성당 앞에서",
+    title: "뉴욕 트리니티 교회 앞에서",
     subtitle: "Acrylic on Canvas",
     image: {
       src: "/artworks/acrylics/portrait-brick-church.webp",
       thumb: "/artworks/acrylics/portrait-brick-church-thumb.webp",
       width: 1569,
       height: 1800,
-      alt: "정은선, 《성당 앞에서》 — 붉은 벽돌 첨탑 성당을 배경으로 선 여성의 초상, 아크릴화",
+      alt: "정은선, 《뉴욕 트리니티 교회 앞에서》 — 붉은 벽돌 첨탑 교회를 배경으로 선 여성의 초상, 아크릴화",
     },
   },
   {
@@ -179,26 +179,26 @@ export const acrylics: PaperWork[] = [
   },
   {
     slug: "untitled-hawaii",
-    title: "무제 (하와이)",
-    subtitle: "Untitled (Hawaii) · Acrylic on Canvas",
+    title: "하와이 쿠알로아랜치",
+    subtitle: "Kualoa Ranch, Hawaii · Acrylic on Canvas",
     image: {
       src: "/artworks/acrylics/untitled-hawaii.webp",
       thumb: "/artworks/acrylics/untitled-hawaii-thumb.webp",
       width: 1800,
       height: 1503,
-      alt: "정은선, 《무제 (하와이)》 — 아이를 들어 올린 가족과 거대한 고릴라가 마주한 하와이의 들판, 아크릴화",
+      alt: "정은선, 《하와이 쿠알로아랜치》 — 아이를 들어 올린 가족과 거대한 고릴라가 마주한 쿠알로아랜치의 들판, 아크릴화",
     },
   },
   {
     slug: "full-moon-tide",
-    title: "보름달과 물결",
+    title: "월광 소나타",
     subtitle: "Acrylic on Canvas",
     image: {
       src: "/artworks/acrylics/full-moon-tide.webp",
       thumb: "/artworks/acrylics/full-moon-tide-thumb.webp",
       width: 1422,
       height: 1800,
-      alt: "정은선, 《보름달과 물결》 — 나뭇가지 사이로 떠오른 보름달과 달빛이 길게 비치는 밤바다, 아크릴화",
+      alt: "정은선, 《월광 소나타》 — 나뭇가지 사이로 떠오른 보름달과 달빛이 길게 비치는 밤바다, 아크릴화",
     },
   },
   {

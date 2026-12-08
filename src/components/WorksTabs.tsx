@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ArtworkGallery from "@/components/ArtworkGallery";
 import PaperGallery from "@/components/PaperGallery";
 import { artworks } from "@/data/artworks";
@@ -40,13 +40,34 @@ const leads: Record<TabId, string> = {
     "여행지와 일상에서 붙이고 그린 다섯 권의 페이지. 펼침면을 눌러 지도와 사진, 손글씨를 크게 감상하실 수 있습니다.",
 };
 
+const isTabId = (value: string): value is TabId =>
+  value === "acrylic" || value === "sketchbook" || value === "journal";
+
 export default function WorksTabs() {
   const [active, setActive] = useState<TabId>("acrylic");
+
+  // 주소의 #sketchbook / #journal 로 바로 열 수 있게 (탭을 눌러도 주소에 남습니다)
+  useEffect(() => {
+    const readHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!isTabId(hash)) return;
+      setActive(hash);
+      document.getElementById("works")?.scrollIntoView();
+    };
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+
+  const select = (id: TabId) => {
+    setActive(id);
+    window.history.replaceState(null, "", `#${id}`);
+  };
 
   const move = (direction: 1 | -1) => {
     const current = tabs.findIndex((tab) => tab.id === active);
     const next = tabs[(current + direction + tabs.length) % tabs.length];
-    setActive(next.id);
+    select(next.id);
     document.getElementById(`tab-${next.id}`)?.focus();
   };
 
@@ -79,7 +100,7 @@ export default function WorksTabs() {
                 aria-selected={selected}
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(tab.id)}
+                onClick={() => select(tab.id)}
                 className={`group relative flex shrink-0 items-baseline gap-3 border-l-2 py-4 pr-2 pl-3 text-left transition-colors sm:border-l-0 sm:px-7 sm:py-6 sm:pr-7 sm:pl-3 sm:first:pl-0 lg:px-9 ${
                   selected
                     ? "border-l-ink text-ink"

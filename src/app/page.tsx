@@ -1,7 +1,8 @@
-import ArtworkGallery from "@/components/ArtworkGallery";
 import SiteHeader from "@/components/SiteHeader";
+import WorksTabs from "@/components/WorksTabs";
 import { artworks } from "@/data/artworks";
 import { details } from "@/data/details";
+import { journal, sketchbook } from "@/data/paperworks";
 import {
   artist,
   artistNote,
@@ -16,12 +17,15 @@ import {
 
 const heroWork = artworks.find((work) => work.slug === hero.slug) ?? artworks[0];
 
+const totalWorks = artworks.length + sketchbook.length + journal.length;
+const workLine = `아크릴 ${artworks.length} · 스케치북 ${sketchbook.length} · 여행일기 ${journal.length}`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: `정은선 개인전 《${exhibition.title}》`,
   description:
-    "정은선 작가의 아크릴화 온라인 개인전. 사과, 딸 엄마, 어느새 여기까지, 도약 — 네 점의 아크릴 원화와 작가가 직접 쓴 작품 설명을 원본 화질로 감상하는 온라인 갤러리.",
+    "정은선 작가의 온라인 개인전 《오래 바라본 것들》. 사과·딸 엄마·어느새 여기까지·도약 네 점의 아크릴 원화와 스물다섯 장의 스케치북, 다섯 권의 여행 일기를 원본 화질로 감상하는 온라인 갤러리.",
   url: SITE_URL,
   about: {
     "@type": "Person",
@@ -29,15 +33,32 @@ const jsonLd = {
     jobTitle: "미술가",
     description: "아크릴화를 중심으로 정물과 풍경을 그리는 작가",
   },
-  hasPart: artworks.map((work) => ({
-    "@type": "VisualArtwork",
-    name: work.title,
-    artMedium: "아크릴",
-    artform: "회화",
-    image: `${SITE_URL}${work.image.src}`,
-    // 작가의 글이 아직 없는 작품은 빈 설명을 넣지 않습니다.
-    ...(work.note.length > 0 ? { description: work.note.join(" ") } : {}),
-  })),
+  hasPart: [
+    ...artworks.map((work) => ({
+      "@type": "VisualArtwork",
+      name: work.title,
+      artMedium: "아크릴",
+      artform: "회화",
+      image: `${SITE_URL}${work.image.src}`,
+      // 작가의 글이 아직 없는 작품은 빈 설명을 넣지 않습니다.
+      ...(work.note.length > 0 ? { description: work.note.join(" ") } : {}),
+    })),
+    ...sketchbook.map((work) => ({
+      "@type": "VisualArtwork",
+      name: work.title,
+      artMedium: work.subtitle,
+      artform: "드로잉",
+      image: `${SITE_URL}${work.image.src}`,
+    })),
+    ...journal.map((work) => ({
+      "@type": "VisualArtwork",
+      name: work.title,
+      artMedium: work.subtitle,
+      artform: "여행 일기",
+      image: `${SITE_URL}${work.image.src}`,
+      ...(work.note ? { description: work.note } : {}),
+    })),
+  ],
 };
 
 /** 섹션 머리에 쓰는 작은 영문 라벨 줄 */
@@ -94,6 +115,9 @@ export default function Home() {
                 <p className="mt-3 text-[8.5px] tracking-[0.26em] text-white/50 uppercase">
                   Cover — 《{heroWork.title}》 {heroWork.medium}
                 </p>
+                <p className="mt-2 text-[8.5px] tracking-[0.2em] text-white/45">
+                  {workLine} — {totalWorks} Works
+                </p>
               </div>
 
               <a
@@ -143,7 +167,10 @@ export default function Home() {
         {/* ── SELECTED WORKS ──────────────────────────────────── */}
         <section id="works" className="bg-paper">
           <div className="mx-auto max-w-[1680px] px-6 pt-20 pb-24 sm:px-8 lg:px-12 lg:pt-28 lg:pb-32">
-            <SectionRule label="Selected Works" value={`${String(artworks.length).padStart(2, "0")} Works`} />
+            <SectionRule
+              label="Selected Works"
+              value={`${String(totalWorks).padStart(2, "0")} Works`}
+            />
 
             <div className="mt-10 grid grid-cols-12 gap-y-8 lg:mt-14 lg:gap-x-8">
               <h2 className="col-span-12 font-serif text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.08] tracking-[-0.03em] text-ink lg:col-span-7">
@@ -155,14 +182,14 @@ export default function Home() {
                   {exhibition.titleEn}
                 </p>
                 <p className="mt-4 max-w-[34ch] text-[12px] leading-[2] text-ink-soft">
-                  네 점의 아크릴 원화. 작품을 누르면 작가님의 글과 함께 원화를 크게 감상하실 수
-                  있습니다.
+                  아크릴 원화 네 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
+                  감상하실 수 있습니다.
                 </p>
               </div>
             </div>
 
-            <div className="mt-16 lg:mt-24">
-              <ArtworkGallery works={artworks} />
+            <div className="mt-14 lg:mt-20">
+              <WorksTabs />
             </div>
           </div>
         </section>

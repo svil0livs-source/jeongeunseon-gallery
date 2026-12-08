@@ -1,0 +1,136 @@
+"use client";
+
+import { useState } from "react";
+import ArtworkGallery from "@/components/ArtworkGallery";
+import PaperGallery from "@/components/PaperGallery";
+import { artworks } from "@/data/artworks";
+import { journal, sketchbook } from "@/data/paperworks";
+
+type TabId = "acrylic" | "sketchbook" | "journal";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const tabs: {
+  id: TabId;
+  label: string;
+  labelKo: string;
+  count: number;
+}[] = [
+  { id: "acrylic", label: "Acrylic Works", labelKo: "아크릴 원화", count: artworks.length },
+  {
+    id: "sketchbook",
+    label: "Sketchbook & Watercolor",
+    labelKo: "어반 스케치 · 수채",
+    count: sketchbook.length,
+  },
+  {
+    id: "journal",
+    label: "Travel & Daily Journal",
+    labelKo: "여행기 · 일기",
+    count: journal.length,
+  },
+];
+
+const leads: Record<TabId, string> = {
+  acrylic:
+    "네 점의 아크릴 원화. 작품을 누르면 작가님이 직접 쓴 글과 함께 원화를 크게 감상하실 수 있습니다.",
+  sketchbook:
+    "그날 앉았던 자리에서 그린 것들. 연필과 펜, 수채로 남긴 스물다섯 장의 어반 스케치 — 카드를 누르면 손글씨 메모까지 확대해 보실 수 있습니다.",
+  journal:
+    "여행지와 일상에서 붙이고 그린 다섯 권의 페이지. 펼침면을 눌러 지도와 사진, 손글씨를 크게 감상하실 수 있습니다.",
+};
+
+export default function WorksTabs() {
+  const [active, setActive] = useState<TabId>("acrylic");
+
+  const move = (direction: 1 | -1) => {
+    const current = tabs.findIndex((tab) => tab.id === active);
+    const next = tabs[(current + direction + tabs.length) % tabs.length];
+    setActive(next.id);
+    document.getElementById(`tab-${next.id}`)?.focus();
+  };
+
+  return (
+    <div>
+      {/* ── 미니멀 헤어라인 탭 ─────────────────────────────── */}
+      <div className="border-y border-line">
+        <div
+          role="tablist"
+          aria-label="작품 분류"
+          className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight") {
+              event.preventDefault();
+              move(1);
+            } else if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              move(-1);
+            }
+          }}
+        >
+          {tabs.map((tab) => {
+            const selected = tab.id === active;
+            return (
+              <button
+                key={tab.id}
+                id={`tab-${tab.id}`}
+                role="tab"
+                type="button"
+                aria-selected={selected}
+                aria-controls={`panel-${tab.id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(tab.id)}
+                className={`group relative flex shrink-0 items-baseline gap-3 px-5 py-5 pr-7 text-left transition-colors first:pl-0 sm:px-7 sm:py-6 lg:px-9 ${
+                  selected ? "text-ink" : "text-ink-mute hover:text-ink-soft"
+                }`}
+              >
+                <span className="text-[9px] tracking-[0.24em] tabular-nums">
+                  {pad(tab.count)}
+                </span>
+                <span className="flex flex-col">
+                  <span className="whitespace-nowrap text-[10px] tracking-[0.2em] uppercase sm:text-[10.5px]">
+                    {tab.label}
+                  </span>
+                  <span
+                    className={`mt-1 whitespace-nowrap text-[9.5px] tracking-[0.06em] ${
+                      selected ? "text-ink-mute" : "text-ink-mute/70"
+                    }`}
+                  >
+                    {tab.labelKo}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-px origin-left bg-ink transition-transform duration-500 ${
+                    selected ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="mt-6 max-w-[58ch] text-[11.5px] leading-[2] text-ink-soft sm:mt-7">
+        {leads[active]}
+      </p>
+
+      {/* ── 패널 ─────────────────────────────────────────── */}
+      <div className="mt-12 lg:mt-16">
+        {tabs.map((tab) => (
+          <div
+            key={tab.id}
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            hidden={tab.id !== active}
+          >
+            {tab.id === "acrylic" && <ArtworkGallery works={artworks} />}
+            {tab.id === "sketchbook" && <PaperGallery works={sketchbook} variant="grid" />}
+            {tab.id === "journal" && <PaperGallery works={journal} variant="journal" />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

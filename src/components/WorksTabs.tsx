@@ -184,6 +184,7 @@ export default function WorksTabs() {
                       variant="grid"
                       startAt={artworks.length + 1}
                       collectionLabel="Acrylic Works"
+                      fit="contain"
                     />
                   </div>
                 </div>

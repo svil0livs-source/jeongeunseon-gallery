@@ -11,6 +11,8 @@ type Props = {
   startAt?: number;
   /** 라이트박스 상단에 보이는 소장 이름 */
   collectionLabel?: string;
+  /** 카드 안에서 그림을 채울지(cover) 온전히 담을지(contain) */
+  fit?: "cover" | "contain";
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -20,6 +22,7 @@ export default function PaperGallery({
   variant,
   startAt = 1,
   collectionLabel = "Sketchbook & Journal",
+  fit = "cover",
 }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -118,7 +121,9 @@ export default function PaperGallery({
                     height={work.image.height}
                     loading={i < 6 ? "eager" : "lazy"}
                     decoding="async"
-                    className="block aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.02]"
+                    className={`block aspect-[4/5] w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.02] ${
+                      fit === "contain" ? "object-contain" : "object-cover"
+                    }`}
                   />
                   <span className="pointer-events-none absolute inset-0 bg-onyx/0 transition-colors duration-500 group-hover:bg-onyx/[0.04]" />
                 </div>

@@ -401,7 +401,7 @@ export default function GuestbookSection() {
             {loading ? (
               <p className="text-[11px] tracking-[0.18em] text-ink-mute uppercase">불러오는 중</p>
             ) : entries.length === 0 ? (
-              <div className="border-t border-line py-10">
+              <div className="border-t border-line pt-5 pb-10">
                 <p className="font-serif text-[15px] leading-[1.9] text-ink-soft">
                   아직 첫 번째 방명록이 없습니다.
                 </p>

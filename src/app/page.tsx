@@ -213,7 +213,7 @@ export default function Home() {
                 Detail crops — original files, no retouching
               </p>
               <p className="text-[10px] text-ink-mute">
-                《사과》 · 《딸, 엄마》 · 《어느새 여기까지》
+                {artworks.map((work) => `《${work.title}》`).join(" · ")}
               </p>
             </div>
           </div>

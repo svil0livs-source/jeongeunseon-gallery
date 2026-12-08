@@ -96,7 +96,11 @@ export default function ArtworkGallery({ works }: Props) {
               <button
                 type="button"
                 onClick={(event) => open(i, event.currentTarget)}
-                aria-label={`${work.title} — 작가의 글과 함께 크게 감상하기`}
+                aria-label={
+                  work.note.length > 0
+                    ? `${work.title} — 작가의 글과 함께 크게 감상하기`
+                    : `${work.title} — 원화 크게 감상하기`
+                }
                 className="group block w-full cursor-zoom-in"
               >
                 <img
@@ -124,16 +128,18 @@ export default function ArtworkGallery({ works }: Props) {
                   {work.title}
                 </h3>
 
-                <p className="mt-4 max-w-[34ch] font-serif text-[14px] leading-[1.95] text-ink-soft lg:text-[14.5px]">
-                  {work.excerpt}
-                </p>
+                {work.excerpt && (
+                  <p className="mt-4 max-w-[34ch] font-serif text-[14px] leading-[1.95] text-ink-soft lg:text-[14.5px]">
+                    {work.excerpt}
+                  </p>
+                )}
 
                 <button
                   type="button"
                   onClick={(event) => open(i, event.currentTarget)}
                   className="group mt-6 inline-flex items-center gap-3 border-b border-line-strong pb-1.5 text-[9px] tracking-[0.24em] text-ink uppercase transition-colors hover:border-ink"
                 >
-                  <span>작가의 글 읽기</span>
+                  <span>{work.note.length > 0 ? "작가의 글 읽기" : "크게 감상하기"}</span>
                   <span
                     aria-hidden="true"
                     className="transition-transform duration-300 group-hover:translate-x-1"
@@ -264,16 +270,18 @@ export default function ArtworkGallery({ works }: Props) {
                   </dl>
                 )}
 
-                <div className="mt-7 border-t border-ink pt-5">
-                  <p className="text-[9px] tracking-[0.26em] text-ink-mute uppercase">
-                    작가의 글
-                  </p>
-                  <div className="mt-4 space-y-4 text-[13px] leading-[2.05] text-ink-soft lg:text-[12.5px]">
-                    {current.note.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
+                {current.note.length > 0 && (
+                  <div className="mt-7 border-t border-ink pt-5">
+                    <p className="text-[9px] tracking-[0.26em] text-ink-mute uppercase">
+                      작가의 글
+                    </p>
+                    <div className="mt-4 space-y-4 text-[13px] leading-[2.05] text-ink-soft lg:text-[12.5px]">
+                      {current.note.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               <p className="hidden px-10 pb-8 text-[9px] tracking-[0.24em] text-ink-mute uppercase lg:block">

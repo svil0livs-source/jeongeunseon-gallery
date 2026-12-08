@@ -12,7 +12,7 @@ export const artist = {
   medium: "Acrylic on Canvas",
   /** 히어로 소개 문구 — 실제 원고가 오면 이 문장만 교체하면 됩니다. */
   intro:
-    "사과 한 알의 무게, 강을 건너는 오후의 바람, 강변에 매달린 가을빛. 정은선 작가는 아크릴 물감의 두터운 안료와 겹겹의 붓질로 오래 바라본 장면들을 캔버스 위에 천천히 쌓아 올립니다.",
+    "사과 한 알의 무게, 강을 건너는 오후의 바람, 강변에 매달린 가을빛, 파도를 가르는 돌고래의 도약. 정은선 작가는 아크릴 물감의 두터운 안료와 겹겹의 붓질로 오래 바라본 장면들을 캔버스 위에 천천히 쌓아 올립니다.",
 } as const;
 
 export const exhibition = {
@@ -22,7 +22,7 @@ export const exhibition = {
   venue: "JEONG EUN SEON — ONLINE GALLERY",
   period: "상설 (온라인)",
   year: "2026",
-  works: "아크릴화 3점",
+  works: "아크릴화 4점",
 } as const;
 
 /** 히어로 — 작가 공식 홈페이지의 첫 화면 */

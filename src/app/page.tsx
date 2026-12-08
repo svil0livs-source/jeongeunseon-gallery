@@ -21,7 +21,7 @@ const jsonLd = {
   "@type": "CollectionPage",
   name: `정은선 개인전 《${exhibition.title}》`,
   description:
-    "정은선 작가의 아크릴화 온라인 개인전. 사과, 딸 엄마, 어느새 여기까지 — 세 점의 아크릴 원화와 작가가 직접 쓴 작품 설명을 원본 화질로 감상하는 온라인 갤러리.",
+    "정은선 작가의 아크릴화 온라인 개인전. 사과, 딸 엄마, 어느새 여기까지, 도약 — 네 점의 아크릴 원화와 작가가 직접 쓴 작품 설명을 원본 화질로 감상하는 온라인 갤러리.",
   url: SITE_URL,
   about: {
     "@type": "Person",
@@ -35,7 +35,8 @@ const jsonLd = {
     artMedium: "아크릴",
     artform: "회화",
     image: `${SITE_URL}${work.image.src}`,
-    description: work.note.join(" "),
+    // 작가의 글이 아직 없는 작품은 빈 설명을 넣지 않습니다.
+    ...(work.note.length > 0 ? { description: work.note.join(" ") } : {}),
   })),
 };
 
@@ -154,8 +155,8 @@ export default function Home() {
                   {exhibition.titleEn}
                 </p>
                 <p className="mt-4 max-w-[34ch] text-[12px] leading-[2] text-ink-soft">
-                  세 점의 아크릴 원화. 작품을 누르면 작가님이 직접 남긴 설명과 함께 원화를 크게
-                  감상하실 수 있습니다.
+                  네 점의 아크릴 원화. 작품을 누르면 작가님의 글과 함께 원화를 크게 감상하실 수
+                  있습니다.
                 </p>
               </div>
             </div>
@@ -169,21 +170,21 @@ export default function Home() {
         {/* ── SURFACE & DETAIL ────────────────────────────────── */}
         <section id="detail" className="overflow-hidden bg-bone">
           <div className="mx-auto max-w-[1680px] px-6 pt-20 pb-12 sm:px-8 lg:px-12 lg:pt-28 lg:pb-16">
-            <SectionRule label={"Surface & Detail"} value="06 Cuts" />
+            <SectionRule label={"Surface & Detail"} value={`${String(details.length).padStart(2, "0")} Cuts`} />
 
             <div className="mt-10 grid grid-cols-12 gap-y-8 lg:mt-14 lg:gap-x-8">
               <h2 className="col-span-12 font-serif text-[clamp(1.95rem,3.6vw,2.9rem)] leading-[1.15] tracking-[-0.03em] text-ink lg:col-span-6">
                 붓끝에 남은 시간
               </h2>
               <p className="col-span-12 max-w-[46ch] text-[12px] leading-[2] text-ink-soft lg:col-span-5 lg:col-start-8 lg:justify-self-end">
-                세 점의 원화에서 여섯 곳을 골라, 안료가 쌓인 표면과 색의 가장자리를 가까이
-                담았습니다. 《사과》, 《딸, 엄마》, 《어느새 여기까지》의 원본에서 그대로 잘라 낸
+                네 점의 원화에서 여덟 곳을 골라, 안료가 쌓인 표면과 색의 가장자리를 가까이
+                담았습니다. 《사과》, 《딸, 엄마》, 《어느새 여기까지》, 《도약》의 원본에서 그대로 잘라 낸
                 화면입니다.
               </p>
             </div>
           </div>
 
-          {/* 여섯 컷 — 여백 없이 이어 붙인 디테일 그리드 */}
+          {/* 여덟 컷 — 여백 없이 이어 붙인 디테일 그리드 */}
           <div className="grid grid-cols-2 gap-px bg-line md:grid-cols-3">
             {details.map((detail) => (
               <figure key={detail.src} className="group relative aspect-[3/2] overflow-hidden bg-bone">

@@ -1,5 +1,5 @@
 """
-SURFACE & DETAIL — 여섯 컷을 원본에서 다시 잘라 냅니다.
+SURFACE & DETAIL — 여덟 컷을 원본에서 다시 잘라 냅니다.
 
 사용법 (저장소 루트에서):
     python3 scripts/make-details.py
@@ -18,6 +18,7 @@ SRC = {
     "apples": ROOT / "public/artworks/apples.jpg",
     "mother": ROOT / "public/artworks/mother-and-daughter.jpg",
     "lakeside": ROOT / "public/artworks/lakeside-autumn.jpg",
+    "leap": ROOT / "public/artworks/leap.jpg",
 }
 OUT = ROOT / "public/artworks/details"
 
@@ -29,6 +30,8 @@ CROPS = [
     ("apples-green", "apples", 120, 1400, 780, 520),
     ("canal-water", "mother", 0, 760, 690, 460),
     ("lantern-water", "lakeside", 441, 826, 900, 600),
+    ("leap-spray", "leap", 380, 1020, 900, 600),
+    ("leap-dolphin", "leap", 600, 430, 900, 600),
 ]
 
 

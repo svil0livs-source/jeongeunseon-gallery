@@ -5,7 +5,8 @@
  *  · year        : 제작연도. 확정 전에는 null → 화면에서 그 줄이 조용히 생략됨
  *  · dimensions  : 크기(예: "72.7 × 50.0 cm"). 확정 전에는 null
  *  · note        : 작가님이 직접 쓴 작품 설명. 문단 단위 배열 — 문단 구분이 화면에 그대로 살아납니다.
- *  · excerpt     : 전시실에서 작품 옆에 보이는 첫 문장 (note 첫 문단의 첫 문장)
+ *                  원고가 아직 없으면 빈 배열 — 전시실 카드·감상 화면에서 글 자리가 통째로 생략됩니다.
+ *  · excerpt     : 전시실에서 작품 옆에 보이는 첫 문장 (note 첫 문단의 첫 문장). 없으면 빈 문자열
  *  · image.src   : public/artworks/ 안의 파일 경로 (원본 화질 그대로 사용)
  */
 
@@ -82,9 +83,25 @@ export const artworks: Artwork[] = [
       alt: "정은선, 《어느새 여기까지》 — 강변 나무 기둥에 매달린 주홍빛 꽈리와 서리 같은 잎 가장자리, 잔잔한 물빛, 아크릴화",
     },
   },
+  {
+    slug: "leap",
+    title: "도약",
+    year: "2025",
+    dimensions: null,
+    medium: "Acrylic on Canvas",
+    // 작가님 원고가 오면 note·excerpt를 채웁니다. 비어 있는 동안 화면에서는 그 자리가 통째로 빠집니다.
+    note: [],
+    excerpt: "",
+    image: {
+      src: "/artworks/leap.jpg",
+      width: 1650,
+      height: 1982,
+      alt: "정은선, 《도약》 — 부서지는 파도 위로 세 마리 돌고래가 나란히 뛰어오르는 순간, 흩날리는 물보라와 구름, 아크릴화",
+    },
+  },
 ];
 
-/** 전시실 카드 배치 — 왼쪽/오른쪽을 번갈아 놓아 세 점이 한 리듬으로 읽히게 합니다. */
+/** 전시실 카드 배치 — 왼쪽/오른쪽을 번갈아 놓아 작품들이 한 리듬으로 읽히게 합니다. */
 export const workLayout = [
   "lg:col-span-6",
   "lg:col-span-6 lg:col-start-7",

@@ -1,5 +1,5 @@
 /**
- * SURFACE & DETAIL — 원화 원본에서 골라 낸 여섯 컷.
+ * SURFACE & DETAIL — 원화 원본에서 골라 낸 여덟 컷.
  *
  * 각 컷은 public/artworks/details/ 아래에 원본 화질 그대로 잘라 저장했습니다.
  * (원본 JPEG의 붓질·색감이 살아 있도록 재압축은 최소화)
@@ -75,5 +75,23 @@ export const details: Detail[] = [
     motif: "물에 비친 가을 숲과 꽈리",
     alt: "《어느새 여기까지》 부분 — 물에 비친 가을 숲과 주홍빛 꽈리, 수면의 붓질",
     crop: { x: 441, y: 826, w: 900, h: 600 },
+  },
+  {
+    src: "/artworks/details/leap-spray.jpg",
+    width: 900,
+    height: 600,
+    work: "도약",
+    motif: "부서지는 파도와 흐트러지는 물보라",
+    alt: "《도약》 부분 — 부서지는 파도가 하얀 물보라로 터지는 순간과 청록빛 물결의 붓질",
+    crop: { x: 380, y: 1020, w: 900, h: 600 },
+  },
+  {
+    src: "/artworks/details/leap-dolphin.jpg",
+    width: 900,
+    height: 600,
+    work: "도약",
+    motif: "뛰어오르는 돌고래의 이마와 등",
+    alt: "《도약》 부분 — 뛰어오르는 돌고래의 이마와 눈, 등에 남은 마른 붓질과 구름",
+    crop: { x: 600, y: 430, w: 900, h: 600 },
   },
 ];

@@ -1,6 +1,6 @@
 # 정은선 — 작가 공식 홈페이지 (모노그래프)
 
-정은선 작가님의 아크릴화 세 점을 위한 온라인 개인전 《오래 바라본 것들》.
+정은선 작가님의 아크릴화 네 점을 위한 온라인 개인전 《오래 바라본 것들》.
 Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데이터만으로 동작합니다.
 디자인은 `artista.kr` 같은 **작가 공식 홈페이지(모노그래프)** 형식입니다.
 
@@ -10,8 +10,8 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 | --- | --- | --- |
 | — | 히어로 | 대표작 《딸, 엄마》 풀스크린(100svh) + `Memories in` *`Acrylic`* + "세월을 건너, 오래 바라본 것들" + `VIEW WORKS ───` |
 | 01 | 스테이트먼트 밴드 | 작가 한 줄 스테이트먼트 · REPUBLIC OF KOREA |
-| 02 | SELECTED WORKS `#works` | 세 점의 원화. 작품 아래에 작품 설명 첫 문장 발췌, 클릭하면 순백 라이트박스에서 설명 전문 |
-| 03 | SURFACE & DETAIL `#detail` | 원본에서 골라 낸 여섯 컷 클로즈업(3×2) |
+| 02 | SELECTED WORKS `#works` | 네 점의 원화. 작품 아래에 작품 설명 첫 문장 발췌, 클릭하면 순백 라이트박스에서 설명 전문 |
+| 03 | SURFACE & DETAIL `#detail` | 원본에서 골라 낸 여덟 컷 클로즈업 |
 | 04 | ABOUT THE ARTIST `#about` | 작가 노트 |
 | 05 | SELECTED CAREER `#exhibitions` | 전시·수상 목록 |
 | — | 큰따옴표 배너 | 《딸, 엄마》 작품 노트에서 인용 |
@@ -28,11 +28,13 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 | 01 | 《사과》 | `public/artworks/apples.jpg` |
 | 02 | 《딸, 엄마》 | `public/artworks/mother-and-daughter.jpg` |
 | 03 | 《어느새 여기까지》 | `public/artworks/lakeside-autumn.jpg` |
+| 04 | 《도약》 | `public/artworks/leap.jpg` |
 
 원화는 재압축하지 않고 원본 JPEG 그대로 게재합니다(붓터치·질감 보존).
 
-**SURFACE & DETAIL 여섯 컷**은 위 원본에서 실제로 잘라 낸 파일입니다 — `public/artworks/details/`
-(`apples-highlight`, `daughter-hat`, `lantern-leaves`, `apples-green`, `canal-water`, `lantern-water`).
+**SURFACE & DETAIL 여덟 컷**은 위 원본에서 실제로 잘라 낸 파일입니다 — `public/artworks/details/`
+(`apples-highlight`, `daughter-hat`, `lantern-leaves`, `apples-green`, `canal-water`, `lantern-water`,
+`leap-spray`, `leap-dolphin`).
 모두 3:2 비율이고, 크롭 좌표는 `src/data/details.ts`와 `scripts/make-details.py`에 함께 적어 두었습니다
 (`python3 scripts/make-details.py`로 언제든 다시 만들 수 있습니다 — PIL 필요).
 
@@ -40,15 +42,15 @@ Next.js(App Router) + TypeScript + Tailwind CSS v4로 만들었고, 정적 데�
 
 - **작품·작가 글·발췌** — `src/data/artworks.ts`
   - `note`는 **문단 배열**입니다. 작가님이 쓴 글을 문단 단위로 넣으면 라이트박스에 문단 구분 그대로 표시됩니다.
-  - `excerpt`는 전시실 카드에 보이는 첫 문장입니다.
+  - `excerpt`는 전시실 카드에 보이는 첫 문장입니다. `note`가 빈 배열이면 카드·라이트박스에서 글 자리가 통째로 생략됩니다.
   - `year`·`dimensions`가 `null`이면 화면에서 그 줄이 조용히 생략됩니다(`Acrylic on Canvas`만 남습니다).
   - 새 작품은 배열에 객체를 하나 더 넣고 이미지를 `public/artworks/`에 추가하면 됩니다.
   - 배치는 같은 파일의 `workLayout`(1~3번, 왼쪽/오른쪽 교대)이 정하고, 4번째부터는 기본 리듬을 따릅니다.
 - **디테일 크롭** — `src/data/details.ts` (파일 경로·원본 픽셀 크기·작품명·한 줄 설명)
 - **전시명·히어로 카피·스테이트먼트·인용문·문의** — `src/data/exhibition.ts`
   - `contact.email`에 주소를 넣으면 CONTACT 섹션에 mailto 링크가 나타납니다. 비어 있으면 안내 문구만 남습니다.
-  - `awards` 배열에 `{ year, title, detail }`을 넣으면 SELECTED CAREER 표에 현재 전시 아래로 이어집니다.
-    비어 있어도 표에는 현재 전시 한 줄만 남고, 미완성 표시는 화면에 남지 않습니다.
+  - `awards` 배열에 `{ year, title, detail }`을 넣으면 SELECTED CAREER 표에 이어지고, 지난 전시는 `pastExhibitions`에 넣습니다.
+    표는 연도 내림차순으로 정렬되며, 같은 연도 안에서는 적은 순서를 그대로 둡니다.
 - **배포 도메인** — `src/data/exhibition.ts`의 `SITE_URL`.
 
 ## 스크립트

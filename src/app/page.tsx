@@ -263,7 +263,7 @@ export default function Home() {
                   그리고 수상
                 </h2>
                 <p className="mt-5 max-w-[30ch] text-[11.5px] leading-[2] text-ink-soft">
-                  지금 열려 있는 전시와 확정된 수상 이력을 한자리에 모았습니다.
+                  지금 열려 있는 전시부터 지난 전시와 확정된 수상 이력까지 한자리에 모았습니다.
                 </p>
               </div>
 

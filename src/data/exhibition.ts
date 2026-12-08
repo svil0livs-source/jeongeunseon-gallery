@@ -89,7 +89,22 @@ export type CareerRow = {
   detail: string;
 };
 
-/** 전시·수상 목록 — 지금 열려 있는 전시 + 등록된 수상 이력 */
+/**
+ * 지난 전시 이력 — 확정된 값만 넣습니다.
+ * 표에는 지금 열려 있는 전시·수상 이력과 함께 연도 내림차순으로 놓입니다.
+ *
+ * 예)
+ * { year: "2024", title: "'○○' 동아리 전시 《△△》", detail: "2024.05.01 – 05.15 · ○○문화회관 (그룹전)" },
+ */
+export const pastExhibitions: CareerRow[] = [
+  {
+    year: "2025",
+    title: "'너섬 아크릴화' 동아리 전시 《아크릴화의 교향곡》",
+    detail: "2025.05.08 – 05.22 · 여의도복지관 2층 로비 (그룹전)",
+  },
+];
+
+/** 전시·수상 목록 — 지금 열려 있는 전시 + 등록된 수상 이력 + 지난 전시 이력 (연도 내림차순) */
 export const career: CareerRow[] = [
   {
     year: exhibition.year,
@@ -101,7 +116,10 @@ export const career: CareerRow[] = [
     title: award.title,
     detail: award.detail,
   })),
-];
+  ...pastExhibitions,
+]
+  // 연도 내림차순. 같은 연도 안에서는 위에 적은 순서를 그대로 둡니다(안정 정렬).
+  .sort((a, b) => (Number.parseInt(b.year, 10) || 0) - (Number.parseInt(a.year, 10) || 0));
 
 /** 작가 노트 — 작가님 원고가 오면 그대로 교체 */
 export const artistNote = {

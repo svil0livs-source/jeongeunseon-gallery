@@ -18,6 +18,8 @@ export type PaperWork = {
   slug: string;
   title: string;
   subtitle: string;
+  /** 제작연도 — 화면에 적혀 있는 경우만 넣습니다 */
+  year?: string;
   note?: string;
   image: {
     src: string;
@@ -28,8 +30,7 @@ export type PaperWork = {
   };
 };
 
-export const sketchbook: PaperWork[] = [
-  {
+export const sketchbook: PaperWork[] = [  {
     slug: "otto-gimbap",
     title: "오토 김밥",
     subtitle: "Marker & Colored Pencil on Grid Paper",

@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import WorksTabs from "@/components/WorksTabs";
 import { artworks } from "@/data/artworks";
+import { acrylics } from "@/data/acrylics";
 import { details } from "@/data/details";
 import { journal, sketchbook } from "@/data/paperworks";
 import {
@@ -17,15 +18,16 @@ import {
 
 const heroWork = artworks.find((work) => work.slug === hero.slug) ?? artworks[0];
 
-const totalWorks = artworks.length + sketchbook.length + journal.length;
-const workLine = `아크릴 ${artworks.length} · 스케치북 ${sketchbook.length} · 여행일기 ${journal.length}`;
+const totalWorks = artworks.length + acrylics.length + sketchbook.length + journal.length;
+const acrylicTotal = artworks.length + acrylics.length;
+const workLine = `아크릴 ${acrylicTotal} · 스케치북 ${sketchbook.length} · 여행일기 ${journal.length}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: `정은선 개인전 《${exhibition.title}》`,
   description:
-    "정은선 작가의 온라인 개인전 《오래 바라본 것들》. 사과·딸 엄마·어느새 여기까지·도약 네 점의 아크릴 원화와 스물다섯 장의 스케치북, 다섯 권의 여행 일기를 원본 화질로 감상하는 온라인 갤러리.",
+    "정은선 작가의 온라인 개인전 《오래 바라본 것들》. 아크릴 원화 스물네 점과 어반 스케치·수채 스케치북 스물다섯 장, 여행·일상 일기 다섯 권을 원본 화질로 감상하는 온라인 갤러리.",
   url: SITE_URL,
   about: {
     "@type": "Person",
@@ -43,8 +45,15 @@ const jsonLd = {
       // 작가의 글이 아직 없는 작품은 빈 설명을 넣지 않습니다.
       ...(work.note.length > 0 ? { description: work.note.join(" ") } : {}),
     })),
-    ...sketchbook.map((work) => ({
+    ...acrylics.map((work) => ({
       "@type": "VisualArtwork",
+      name: work.title,
+      artMedium: "아크릴",
+      artform: "회화",
+      image: `${SITE_URL}${work.image.src}`,
+      ...(work.year ? { dateCreated: work.year } : {}),
+    })),
+    ...sketchbook.map((work) => ({      "@type": "VisualArtwork",
       name: work.title,
       artMedium: work.subtitle,
       artform: "드로잉",
@@ -182,7 +191,7 @@ export default function Home() {
                   {exhibition.titleEn}
                 </p>
                 <p className="mt-4 max-w-[34ch] text-[12px] leading-[2] text-ink-soft">
-                  아크릴 원화 네 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
+                  아크릴 원화 스물네 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
                   감상하실 수 있습니다.
                 </p>
               </div>

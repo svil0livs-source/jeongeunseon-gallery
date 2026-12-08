@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ArtworkGallery from "@/components/ArtworkGallery";
 import PaperGallery from "@/components/PaperGallery";
 import { artworks } from "@/data/artworks";
+import { acrylics } from "@/data/acrylics";
 import { journal, sketchbook } from "@/data/paperworks";
 
 type TabId = "acrylic" | "sketchbook" | "journal";
@@ -16,7 +17,7 @@ const tabs: {
   labelKo: string;
   count: number;
 }[] = [
-  { id: "acrylic", label: "Acrylic Works", labelKo: "아크릴 원화", count: artworks.length },
+  { id: "acrylic", label: "Acrylic Works", labelKo: "아크릴 원화", count: artworks.length + acrylics.length },
   {
     id: "sketchbook",
     label: "Sketchbook & Watercolor",
@@ -33,7 +34,7 @@ const tabs: {
 
 const leads: Record<TabId, string> = {
   acrylic:
-    "네 점의 아크릴 원화. 작품을 누르면 작가님이 직접 쓴 글과 함께 원화를 크게 감상하실 수 있습니다.",
+    "대표작 네 점과 그동안 그려 온 아크릴화 스무 점. 작품을 누르면 원화를 크게 감상하실 수 있습니다.",
   sketchbook:
     "그날 앉았던 자리에서 그린 것들. 연필과 펜, 수채로 남긴 스물다섯 장의 어반 스케치 — 카드를 누르면 손글씨 메모까지 확대해 보실 수 있습니다.",
   journal:
@@ -159,7 +160,35 @@ export default function WorksTabs() {
             aria-labelledby={`tab-${tab.id}`}
             hidden={tab.id !== active}
           >
-            {tab.id === "acrylic" && <ArtworkGallery works={artworks} />}
+            {tab.id === "acrylic" && (
+              <div>
+                <ArtworkGallery works={artworks} />
+
+                {/* ── 추가 아크릴화 — 미술관 그리드 ───────────────── */}
+                <div className="mt-24 lg:mt-32">
+                  <div className="flex items-baseline justify-between gap-6 border-t border-ink pt-4">
+                    <p className="eyebrow">More Acrylic Works</p>
+                    <p className="eyebrow tabular-nums">
+                      {String(acrylics.length).padStart(2, "0")} Paintings
+                    </p>
+                  </div>
+
+                  <p className="mt-6 max-w-[52ch] text-[11.5px] leading-[2] text-ink-soft">
+                    파도와 숲, 밤하늘과 아이들 — 대표작 너머에 쌓여 온 아크릴화 스무 점입니다.
+                    카드를 누르면 손끝의 붓질까지 확대해 감상하실 수 있습니다.
+                  </p>
+
+                  <div className="mt-12 lg:mt-16">
+                    <PaperGallery
+                      works={acrylics}
+                      variant="grid"
+                      startAt={artworks.length + 1}
+                      collectionLabel="Acrylic Works"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
             {tab.id === "sketchbook" && <PaperGallery works={sketchbook} variant="grid" />}
             {tab.id === "journal" && <PaperGallery works={journal} variant="journal" />}
           </div>

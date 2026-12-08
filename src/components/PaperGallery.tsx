@@ -7,11 +7,20 @@ type Props = {
   works: PaperWork[];
   /** grid = 미술관 도록형 다중 열 · journal = 펼침면이 살아나는 1~2열 */
   variant: "grid" | "journal";
+  /** 그리드 번호를 이어서 매길 때의 시작 번호 (기본 1) */
+  startAt?: number;
+  /** 라이트박스 상단에 보이는 소장 이름 */
+  collectionLabel?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export default function PaperGallery({ works, variant }: Props) {
+export default function PaperGallery({
+  works,
+  variant,
+  startAt = 1,
+  collectionLabel = "Sketchbook & Journal",
+}: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -117,7 +126,7 @@ export default function PaperGallery({ works, variant }: Props) {
                 <figcaption className="mt-4 lg:mt-5">
                   <div className="flex items-baseline justify-between gap-3 border-t border-line pt-3">
                     <span className="text-[9px] tracking-[0.26em] text-ink-mute tabular-nums">
-                      {pad(i + 1)}
+                      {pad(startAt + i)}
                     </span>
                     <span className="text-[8.5px] text-ink-mute opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       View
@@ -194,14 +203,14 @@ export default function PaperGallery({ works, variant }: Props) {
         >
           <div className="relative flex h-14 shrink-0 items-center justify-between gap-4 border-b border-line px-5 sm:h-16 lg:px-10">
             <span className="truncate text-[9px] tracking-[0.3em] text-ink-mute uppercase sm:text-[9.5px]">
-              Sketchbook &amp; Journal
+              {collectionLabel}
             </span>
 
             <div className="flex shrink-0 items-center gap-6 sm:gap-8">
               <span className="text-[10px] tracking-[0.22em] text-ink-soft tabular-nums">
-                {pad(index! + 1)}
+                {pad(startAt + index!)}
                 <span className="mx-1.5 text-ink-mute">/</span>
-                {pad(works.length)}
+                {pad(startAt + works.length - 1)}
               </span>
               <button
                 ref={closeButtonRef}
@@ -274,7 +283,7 @@ export default function PaperGallery({ works, variant }: Props) {
                     {current.title}
                   </h2>
                   <p className="mt-1 text-[9.5px] tracking-[0.2em] text-ink-mute uppercase">
-                    {current.subtitle}
+                    {current.year ? `${current.year} · ${current.subtitle}` : current.subtitle}
                   </p>
                 </div>
                 <p className="hidden shrink-0 text-[9px] tracking-[0.24em] text-ink-mute uppercase sm:block">

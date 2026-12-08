@@ -52,12 +52,12 @@ export default function WorksTabs() {
 
   return (
     <div>
-      {/* ── 미니멀 헤어라인 탭 ─────────────────────────────── */}
+      {/* ── 미니멀 헤어라인 탭 (모바일은 세 줄, 데스크톱은 한 줄) ── */}
       <div className="border-y border-line">
         <div
           role="tablist"
           aria-label="작품 분류"
-          className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex flex-col divide-y divide-line sm:flex-row sm:divide-y-0"
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") {
               event.preventDefault();
@@ -80,15 +80,27 @@ export default function WorksTabs() {
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(tab.id)}
-                className={`group relative flex shrink-0 items-baseline gap-3 px-5 py-5 pr-7 text-left transition-colors first:pl-0 sm:px-7 sm:py-6 lg:px-9 ${
-                  selected ? "text-ink" : "text-ink-mute hover:text-ink-soft"
+                className={`group relative flex shrink-0 items-baseline gap-3 border-l-2 py-4 pr-2 pl-3 text-left transition-colors sm:border-l-0 sm:px-7 sm:py-6 sm:pr-7 sm:pl-3 sm:first:pl-0 lg:px-9 ${
+                  selected
+                    ? "border-l-ink text-ink"
+                    : "border-l-transparent text-ink-mute hover:text-ink-soft"
                 }`}
               >
                 <span className="text-[9px] tracking-[0.24em] tabular-nums">
                   {pad(tab.count)}
                 </span>
-                <span className="flex flex-col">
-                  <span className="whitespace-nowrap text-[10px] tracking-[0.2em] uppercase sm:text-[10.5px]">
+
+                {/* 모바일 — 한 줄로 */}
+                <span className="whitespace-nowrap text-[10px] tracking-[0.2em] uppercase sm:hidden">
+                  {tab.label}
+                </span>
+                <span className="ml-auto whitespace-nowrap text-[9.5px] tracking-[0.06em] text-ink-mute sm:hidden">
+                  {tab.labelKo}
+                </span>
+
+                {/* 데스크톱 — 영문 + 한글 두 줄 */}
+                <span className="hidden flex-col sm:flex">
+                  <span className="whitespace-nowrap text-[10.5px] tracking-[0.2em] uppercase">
                     {tab.label}
                   </span>
                   <span
@@ -99,9 +111,10 @@ export default function WorksTabs() {
                     {tab.labelKo}
                   </span>
                 </span>
+
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-px origin-left bg-ink transition-transform duration-500 ${
+                  className={`absolute inset-x-0 bottom-0 hidden h-px origin-left bg-ink transition-transform duration-500 sm:block ${
                     selected ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -116,7 +129,7 @@ export default function WorksTabs() {
       </p>
 
       {/* ── 패널 ─────────────────────────────────────────── */}
-      <div className="mt-12 lg:mt-16">
+      <div className="mt-10 sm:mt-12 lg:mt-16">
         {tabs.map((tab) => (
           <div
             key={tab.id}

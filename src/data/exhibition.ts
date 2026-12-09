@@ -22,7 +22,7 @@ export const exhibition = {
   venue: "JEONG EUN SEON — ONLINE GALLERY",
   period: "상설 (온라인)",
   year: "2026",
-  works: "아크릴화 24점 · 스케치북 25점 · 여행 일기 5점",
+  works: "아크릴화 25점 · 스케치북 25점 · 여행 일기 5점",
 } as const;
 
 /** 히어로 — 작가 공식 홈페이지의 첫 화면 */

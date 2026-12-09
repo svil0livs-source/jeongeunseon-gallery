@@ -1,5 +1,5 @@
 /**
- * 아크릴화 추가 20점 — 대표작 4점(《사과》·《딸, 엄마》·《어느새 여기까지》·《도약》) 아래
+ * 아크릴화 추가 21점 — 대표작 4점(《사과》·《딸, 엄마》·《어느새 여기까지》·《도약》) 아래
  * 미술관 그리드로 놓입니다. 이미지는 원본 사진에서 방향만 바로 세워 WebP로 변환했습니다.
  * (tmp/preprocess-acrylics.py)
  */
@@ -248,6 +248,18 @@ export const acrylics: PaperWork[] = [
       width: 1328,
       height: 1800,
       alt: "정은선, 《은하수》 — 밤하늘을 가로지르는 은하수와 그 아래 숲의 윤곽, 아크릴화",
+    },
+  },
+  {
+    slug: "child-round-light",
+    title: "동그란 빛",
+    subtitle: "Acrylic on Canvas",
+    image: {
+      src: "/artworks/acrylics/child-round-light.webp",
+      thumb: "/artworks/acrylics/child-round-light-thumb.webp",
+      width: 1800,
+      height: 1517,
+      alt: "정은선, 《동그란 빛》 — 나무 벽 안쪽에 앉아 동그랗게 트인 초록빛을 올려다보는 여자아이, 아크릴화",
     },
   },
 ];

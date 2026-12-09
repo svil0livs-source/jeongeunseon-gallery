@@ -28,7 +28,7 @@ const jsonLd = {
   "@type": "CollectionPage",
   name: `정은선 개인전 《${exhibition.title}》`,
   description:
-    "정은선 작가의 온라인 개인전 《오래 바라본 것들》. 아크릴 원화 스물네 점과 어반 스케치·수채 스케치북 스물다섯 장, 여행·일상 일기 다섯 권을 원본 화질로 감상하는 온라인 갤러리.",
+    "정은선 작가의 온라인 개인전 《오래 바라본 것들》. 아크릴 원화 스물다섯 점과 어반 스케치·수채 스케치북 스물다섯 장, 여행·일상 일기 다섯 권을 원본 화질로 감상하는 온라인 갤러리.",
   url: SITE_URL,
   about: {
     "@type": "Person",
@@ -192,7 +192,7 @@ export default function Home() {
                   {exhibition.titleEn}
                 </p>
                 <p className="mt-4 max-w-[34ch] text-[12px] leading-[2] text-ink-soft">
-                  아크릴 원화 스물네 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
+                  아크릴 원화 스물다섯 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
                   감상하실 수 있습니다.
                 </p>
               </div>

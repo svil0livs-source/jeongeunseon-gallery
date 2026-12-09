@@ -252,14 +252,14 @@ export const acrylics: PaperWork[] = [
   },
   {
     slug: "child-round-light",
-    title: "동그란 빛",
+    title: "무제",
     subtitle: "Acrylic on Canvas",
     image: {
       src: "/artworks/acrylics/child-round-light.webp",
       thumb: "/artworks/acrylics/child-round-light-thumb.webp",
       width: 1800,
       height: 1517,
-      alt: "정은선, 《동그란 빛》 — 나무 벽 안쪽에 앉아 동그랗게 트인 초록빛을 올려다보는 여자아이, 아크릴화",
+      alt: "정은선, 《무제》 — 나무 벽 안쪽에 앉아 동그랗게 트인 초록빛을 올려다보는 여자아이, 아크릴화",
     },
   },
 ];

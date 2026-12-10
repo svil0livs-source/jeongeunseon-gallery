@@ -112,11 +112,11 @@ export default function WorksTabs() {
 
   return (
     <div>
-      {/* ── 큰 한글 버튼 — 분류를 고르거나, 그냥 내려도 전부 보입니다 ── */}
-      <div className="sticky top-16 z-30 -mx-6 border-y border-line bg-paper/95 px-6 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:top-[76px] lg:-mx-12 lg:px-12 lg:py-4">
+      {/* ── 분류 탭 — 얇은 헤어라인 위에 놓인 텍스트. 그냥 내려도 전부 보입니다 ── */}
+      <div className="z-30 -mx-6 border-y border-line bg-paper/95 px-6 backdrop-blur-md sm:sticky sm:top-16 sm:-mx-8 sm:px-8 lg:top-[76px] lg:-mx-12 lg:px-12">
         <nav
           aria-label="작품 분류"
-          className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5"
+          className="flex flex-wrap items-baseline gap-x-7 gap-y-0.5 py-1 sm:gap-x-11 lg:gap-x-14"
         >
           {filters.map((filter) => {
             const selected = filter.id === active;
@@ -126,73 +126,68 @@ export default function WorksTabs() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => select(filter.id)}
-                className={`group flex min-h-[58px] flex-col justify-center gap-1 border px-3.5 py-2.5 text-left transition-colors sm:min-h-[72px] sm:px-4 sm:py-3 ${
-                  selected
-                    ? "border-ink bg-ink text-paper"
-                    : "border-line-strong bg-paper text-ink hover:border-ink hover:bg-bone"
+                className={`group flex shrink-0 items-baseline gap-2 py-3 text-left transition-colors ${
+                  selected ? "text-ink" : "text-ink-mute hover:text-ink-soft"
                 }`}
               >
-                <span className="flex items-baseline justify-between gap-2">
-                  <span
-                    className={`text-[10px] tracking-[0.18em] tabular-nums ${
-                      selected ? "text-paper/65" : "text-ink-mute"
-                    }`}
-                  >
-                    {filter.order}
-                  </span>
-                  <span
-                    className={`text-[10.5px] tabular-nums ${
-                      selected ? "text-paper/65" : "text-ink-mute"
-                    }`}
-                  >
-                    {filter.count}점
-                  </span>
-                </span>
-
-                <span className="text-[14px] leading-[1.32] font-medium tracking-[-0.01em] break-keep sm:text-[15.5px]">
-                  {filter.labelKo}
-                </span>
-
                 <span
-                  className={`hidden text-[9px] tracking-[0.16em] uppercase sm:block ${
-                    selected ? "text-paper/45" : "text-ink-mute/80"
-                  }`}
+                  className={`text-[9px] tracking-[0.2em] tabular-nums transition-opacity ${
+                    selected ? "opacity-70" : "opacity-45"
+                  } ${filter.id === "all" ? "hidden sm:inline" : ""}`}
                 >
-                  {filter.labelEn}
+                  {filter.order}
                 </span>
+
+                <span className="flex items-baseline gap-1.5 pb-[3px]">
+                  <span
+                    className={`border-b font-serif text-[14.5px] leading-[1.25] tracking-[-0.01em] break-keep transition-colors sm:text-[16px] lg:text-[17px] ${
+                      selected ? "border-ink" : "border-transparent group-hover:border-line-strong"
+                    }`}
+                  >
+                    {filter.labelKo}
+                  </span>
+
+                  <span
+                    className={`text-[9.5px] tabular-nums transition-opacity ${
+                      selected ? "opacity-55" : "opacity-70"
+                    }`}
+                  >
+                    {filter.count}
+                  </span>
+                </span>
+
+                <span className="sr-only">점</span>
               </button>
             );
           })}
         </nav>
       </div>
 
-      <p className="mt-7 text-[13px] leading-[2] text-ink-soft sm:text-[13.5px]">
-        {active === "all" ? (
-          <>
-            지금은 <strong className="font-medium text-ink">전체 작품 {totalCount}점</strong>이 순서대로 모두
-            보입니다. 그냥 아래로 내려 감상하시고, 보고 싶은 분류가 있으면 위의 버튼을 눌러 주세요.
-          </>
-        ) : (
-          <>
-            <strong className="font-medium text-ink">
-              {categories.find((category) => category.id === active)?.labelKo}{" "}
-              {categories.find((category) => category.id === active)?.count}점
-            </strong>
-            만 보고 있습니다. 전체 작품을 보시려면 위의 <strong className="font-medium text-ink">전체 작품</strong>{" "}
-            버튼을 눌러 주세요.
-          </>
-        )}
-      </p>
+      {active !== "all" && (
+        <p className="mt-6 flex flex-wrap items-baseline gap-x-2 text-[11.5px] leading-[1.9] tracking-[0.01em] text-ink-mute">
+          <span>
+            {categories.find((category) => category.id === active)?.labelKo}{" "}
+            {categories.find((category) => category.id === active)?.count}점만 보는 중입니다.
+          </span>
+          <button
+            type="button"
+            onClick={() => select("all")}
+            className="underline decoration-line-strong underline-offset-[5px] transition-colors hover:text-ink"
+          >
+            전체 {totalCount}점 모두 보기
+          </button>
+        </p>
+      )}
 
       {/* ── 섹션 — 고른 분류만, '전체'면 01 → 02 → 03 순서로 ────── */}
-      <div id="works-list" className="scroll-mt-[13.5rem] lg:scroll-mt-[11.5rem]">
+      <div id="works-list" className="scroll-mt-24 sm:scroll-mt-[7.5rem] lg:scroll-mt-[8.5rem]">
         <div className="mt-10 space-y-24 sm:mt-12 lg:mt-16 lg:space-y-36">
           {visible.map((category) => (
             <section
               key={category.id}
               id={category.id}
               aria-labelledby={`${category.id}-title`}
-              className="scroll-mt-[13.5rem] lg:scroll-mt-[11.5rem]"
+              className="scroll-mt-24 sm:scroll-mt-[7.5rem] lg:scroll-mt-[8.5rem]"
             >
               <header className="border-t border-ink pt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">

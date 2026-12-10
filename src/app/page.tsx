@@ -192,8 +192,9 @@ export default function Home() {
                   {exhibition.titleEn}
                 </p>
                 <p className="mt-4 max-w-[34ch] text-[12px] leading-[2] text-ink-soft">
-                  아크릴 원화 스물다섯 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 위의 탭에서 골라
-                  감상하실 수 있습니다.
+                  아크릴 원화 스물다섯 점, 스케치북 스물다섯 장, 여행 일기 다섯 권. 그냥 아래로 내리면
+                  세 분류가 차례로 모두 보이고, 위의 큰 버튼으로 보고 싶은 분류만 골라 보실 수도
+                  있습니다.
                 </p>
               </div>
             </div>

@@ -133,7 +133,7 @@ export default function WorksTabs() {
                 <span
                   className={`text-[9px] tracking-[0.2em] tabular-nums transition-opacity ${
                     selected ? "opacity-70" : "opacity-45"
-                  } ${filter.id === "all" ? "hidden sm:inline" : ""}`}
+                  } ${filter.id === "all" ? "hidden" : ""}`}
                 >
                   {filter.order}
                 </span>

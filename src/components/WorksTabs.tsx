@@ -196,7 +196,11 @@ export default function WorksTabs() {
             >
               <header className="border-t border-ink pt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
-                  <p className="eyebrow">{category.labelEn}</p>
+                  <p className="eyebrow">
+                    <span className="tabular-nums">{category.order}</span>
+                    <span className="mx-2 opacity-40">·</span>
+                    {category.labelEn}
+                  </p>
                   <p className="text-[12px] tracking-[0.1em] text-ink-mute tabular-nums">
                     {category.count}점
                   </p>
@@ -204,11 +208,8 @@ export default function WorksTabs() {
 
                 <h3
                   id={`${category.id}-title`}
-                  className="mt-3 flex items-baseline gap-3 font-serif text-[clamp(1.75rem,4.4vw,2.6rem)] leading-[1.18] tracking-[-0.03em] text-ink"
+                  className="mt-3 font-serif text-[clamp(1.75rem,4.4vw,2.6rem)] leading-[1.18] tracking-[-0.03em] text-ink"
                 >
-                  <span className="display text-[clamp(0.95rem,1.6vw,1.25rem)] tracking-[0.14em] text-ink-mute tabular-nums">
-                    {category.order}
-                  </span>
                   {category.labelKo}
                 </h3>
 
